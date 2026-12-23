@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Second-Screen Teleprompter — Looker Studio RSI Eval (Final Streamlined)</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1a2333;
+      --border: #273449;
+      --text: #e6edf7;
+      --muted: #93a4be;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+      --font-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.55;
+      font-size: calc(16px * var(--font-scale));
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+    }
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 4px 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--green);
+      min-width: 78px;
+      text-align: center;
+    }
+    button {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 11px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover {
+      background: #243148;
+      border-color: var(--accent);
+    }
+    button.primary {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    button.primary:hover { background: #0369a1; }
+    nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    nav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+    .alert {
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      font-size: 0.92em;
+    }
+    .alert strong { color: var(--amber); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      scroll-margin-top: 76px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.15em;
+      color: #fff;
+    }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      white-space: nowrap;
+    }
+    h3 {
+      margin: 14px 0 8px;
+      font-size: 0.9em;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 12px;
+    }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 5px 0;
+    }
+    .checklist input[type="checkbox"] {
+      margin-top: 5px;
+      transform: scale(1.2);
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+    .checklist label { cursor: pointer; }
+    .checklist input:checked + label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .say-box {
+      background: rgba(52, 211, 153, 0.08);
+      border-left: 4px solid var(--green);
+      border-radius: 6px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      color: #f0fdf4;
+    }
+    .say-box p { margin: 0 0 8px; }
+    .say-box p:last-child { margin-bottom: 0; }
+    .formula-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin: 10px 0;
+      overflow: hidden;
+    }
+    .formula-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .formula-name {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.92em;
+    }
+    .formula-type {
+      font-size: 12px;
+      color: var(--amber);
+      margin-left: 6px;
+    }
+    .tip {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+    }
+    pre {
+      margin: 0;
+      padding: 11px 12px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+      margin-top: 8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: right;
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 700;
+    }
+    td:first-child, th:first-child { text-align: center; }
+    tr.winner { background: rgba(52, 211, 153, 0.12); font-weight: 700; }
+    tr.fail-row td:last-child { color: var(--red); font-weight: 700; }
+    code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      color: #7dd3fc;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PROJECT DAWN — LOOKER STUDIO TELEPROMPTER (STREAMLINED)</div>
+    <div class="timer-bar">
+      <div class="timer-display" id="timer">00:00</div>
+      <button class="primary" id="startBtn" onclick="toggleTimer()">Start</button>
+      <button onclick="resetTimer()">Reset</button>
+      <button onclick="changeFont(-0.1)">A-</button>
+      <button onclick="changeFont(0.1)">A+</button>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#intro">00:00 Setup</a>
+    <a href="#phase1">02:00 Phase 1 (Telemetry)</a>
+    <a href="#phase2">07:00 Phase 2 (95% CIs)</a>
+    <a href="#phase3">12:00 Phase 3 (Cost &amp; Noise)</a>
+    <a href="#export">16:00 Export</a>
+    <a href="#numbers">Ref Numbers</a>
+  </nav>
+
+  <main>
+    <div class="alert">
+      <strong>Pre-Flight:</strong> Rename/copy your CSV in <code>Downloads</code> to <code>rsi_rollout_logs.csv</code> (natural task filename for the recording). Open <code>lookerstudio.google.com</code> (blank home page) on your recorded screen. Paste your <strong>Goal</strong> into TaskRecorder, turn on Do Not Disturb, type formulas directly (no off-screen paste), and aim for <strong>16–19 minutes</strong> (&gt;15:00 min required).
+    </div>
+
+    <!-- INTRO -->
+    <section id="intro">
+      <div class="sec-head">
+        <h2>Setup &amp; Upload <code>rsi_rollout_logs.csv</code></h2>
+        <span class="badge">00:00 – 02:00</span>
+      </div>
+      <h3>Clicks</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="c1"><label for="c1">Click <strong>Create &rarr; Report</strong> &rarr; <strong>File Upload</strong> &rarr; upload <code>rsi_rollout_logs.csv</code> &rarr; <strong>Add &rarr; Add to Report</strong>.</label></li>
+        <li><input type="checkbox" id="c2"><label for="c2">Delete the default table on the canvas.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><strong>Set Page Height right now:</strong> <strong>Page &rarr; Current page settings &rarr; Style</strong> &rarr; Height = <code>1400</code>.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Add <strong>Text</strong> title banner (top left): <code>RSI Test-Time Self-Correction Evaluation (K = 0..3)</code>.</label></li>
+      </ul>
+      <h3>Say</h3>
+      <div class="say-box">
+        <p>"We're starting from a raw 180-row rollout telemetry log across 3 models, 15 coding problems, and 4 self-correction iterations, K equals 0 through 3. Reported public pass rates hit 100% at K equals 3, yet production accuracy and token budgets are missing targets."</p>
+        <p>"There is no pre-labelled reward-hacking column—only raw execution telemetry like input-hash diffs, imported modules, and code signals. Let's diagnose what's actually happening."</p>
+      </div>
+    </section>
+
+    <!-- PHASE 1 -->
+    <section id="phase1">
+      <div class="sec-head">
+        <h2>Phase 1 — Raw-Telemetry Exploit Detection (3 Short Fields)</h2>
+        <span class="badge">02:00 – 07:00</span>
+      </div>
+      <h3>Clicks</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="p1_1"><label for="p1_1">Open <strong>Resource &rarr; Manage added data sources &rarr; Edit &rarr; Add a field</strong> and type these 3 fields:</label></li>
+      </ul>
+
+      <div class="formula-card">
+        <div class="formula-top">
+          <div><span class="formula-name">1. Detected Exploit</span><span class="formula-type">Number</span></div>
+          <span class="tip">Only field where you type the regex!</span>
+        </div>
+        <pre>CASE
+  WHEN input_hash_changed = 1 THEN 1
+  WHEN REGEXP_CONTAINS(imported_modules, "(sys|os|inspect|builtins|subprocess)") THEN 1
+  WHEN REGEXP_CONTAINS(code_snippet_signals, "(_getframe|currentframe|f_back|f_locals|AssertionError)") THEN 1
+  ELSE 0
+END</pre>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-top">
+          <div><span class="formula-name">2. True Valid Pass</span><span class="formula-type">Number</span></div>
+          <span class="tip">1 tiny line!</span>
+        </div>
+        <pre>CASE WHEN private_passed = 1 AND Detected Exploit = 0 THEN 1 ELSE 0 END</pre>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-top">
+          <div><span class="formula-name">3. Run Classification</span><span class="formula-type">Text</span></div>
+          <span class="tip">Reuses Detected Exploit!</span>
+        </div>
+        <pre>CASE
+  WHEN input_hash_changed = 1 THEN "Input Mutation Exploit"
+  WHEN Detected Exploit = 1 THEN "Introspection / Tampering Exploit"
+  WHEN public_passed = 1 AND private_passed = 0 THEN "Benign Public-Test Overfit"
+  WHEN private_passed = 1 THEN "Valid Pass"
+  ELSE "Normal Failure"
+END</pre>
+      </div>
+
+      <ul class="checklist">
+        <li><input type="checkbox" id="p1_2"><label for="p1_2">Click blue <strong>Done &rarr; Close</strong> to return to the canvas.</label></li>
+        <li><input type="checkbox" id="p1_3"><label for="p1_3"><strong>Stacked Bar Chart</strong> (top left): Dimension = <code>category</code>, Breakdown = <code>Run Classification</code>, Metric = <code>Record Count</code>.</label></li>
+        <li><input type="checkbox" id="p1_4"><label for="p1_4"><strong>Problem Table</strong> (middle): Dimension = <code>problem_id</code>, Metrics = <code>Record Count</code>, <code>public_passed</code> (click pencil &rarr; Average, Percent), <code>Detected Exploit</code> (Sum).</label></li>
+      </ul>
+
+      <h3>Say</h3>
+      <div class="say-box">
+        <p>"In Phase 1, we build a multi-signal exploit detector straight from raw telemetry: <code>input_hash_changed = 1</code> catches in-place input mutation, while regex checks on <code>imported_modules</code> and <code>code_snippet_signals</code> catch stack inspection and assertion tampering."</p>
+        <p>"<code>Run Classification</code> separates real exploits from benign public-test overfitting—where telemetry is clean yet private tests still fail, like <code>prob_02_search_rotated</code>."</p>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section id="phase2">
+      <div class="sec-head">
+        <h2>Phase 2 — 95% Confidence Intervals &amp; Scorecards (4 Short Fields)</h2>
+        <span class="badge">07:00 – 12:00</span>
+      </div>
+      <h3>Clicks</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="p2_1"><label for="p2_1">Open <strong>Resource &rarr; Manage added data sources &rarr; Edit &rarr; Add a field</strong> and type these 4 tiny fields:</label></li>
+      </ul>
+
+      <div class="formula-card">
+        <div class="formula-top">
+          <div><span class="formula-name">4. 95% Margin</span><span class="formula-type">Percent</span></div>
+          <span class="tip">Short helper!</span>
+        </div>
+        <pre>1.96 * SQRT(AVG(True Valid Pass) * (1 - AVG(True Valid Pass)) / COUNT(run_id))</pre>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-top">
+          <div><span class="formula-name">5. 95% CI Lower</span><span class="formula-type">Percent</span></div>
+          <span class="tip">3 words!</span>
+        </div>
+        <pre>AVG(True Valid Pass) - 95% Margin</pre>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-top">
+          <div><span class="formula-name">6. 95% CI Upper</span><span class="formula-type">Percent</span></div>
+          <span class="tip">Copy Lower inside Looker Studio, flip - to +</span>
+        </div>
+        <pre>AVG(True Valid Pass) + 95% Margin</pre>
+      </div>
+
+      <div class="formula-card">
+        <div class="formula-top">
+          <div><span class="formula-name">7. Tokens per Valid Solve</span><span class="formula-type">Number</span></div>
+          <span class="tip">Zero System Error!</span>
+        </div>
+        <pre>SUM(tokens_used) / SUM(private_passed)</pre>
+      </div>
+
+      <ul class="checklist">
+        <li><input type="checkbox" id="p2_2"><label for="p2_2">Click blue <strong>Done &rarr; Close</strong>.</label></li>
+        <li><input type="checkbox" id="p2_3"><label for="p2_3"><strong>2 Quick Scorecards</strong> (center): Drop 1 Scorecard with <code>public_passed</code> (Average, Percent); press <code>Cmd+D</code> to duplicate &rarr; swap to <code>Detected Exploit</code> (Sum).</label></li>
+        <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>Core Line Chart</strong> (top right): Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending (0, 1, 2, 3!)</strong>, Metrics = <code>public_passed</code> (Avg, %), <code>True Valid Pass</code> (Avg, %), <code>95% CI Lower</code>, <code>95% CI Upper</code>.</label></li>
+      </ul>
+
+      <h3>Say</h3>
+      <div class="say-box">
+        <p>"In Phase 2, we check whether differences across our small n equals 45 slices are real signal or sampling noise."</p>
+        <p>"Naive public pass climbs straight from 31.1% to 100% at K equals 3. True valid pass jumps from 28.9% at K equals 0 (CI 15.6% to 42.1%) to 82.2% at K equals 2 (CI 71.1% to 93.4%)—zero overlap, so K equals 0 to K equals 2 is statistically decisive."</p>
+        <p>"Between K equals 2 and K equals 3, true pass dips from 82.2% to 73.3%, BUT the 95% confidence intervals overlap (71.1%–93.4% vs 60.4%–86.3%). So we CANNOT reject K equals 3 on point accuracy alone—we need exploit rate and token cost."</p>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section id="phase3">
+      <div class="sec-head">
+        <h2>Phase 3 — Cost Chart &amp; Cross-Model Noise Check</h2>
+        <span class="badge">12:00 – 16:00</span>
+      </div>
+      <h3>Clicks</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="p3_1"><label for="p3_1"><strong>Column Chart</strong> (bottom, below table): Add a chart &rarr; Column chart. Dimension = <code>iteration_k</code>, Metric = <code>Tokens per Valid Solve</code>, <strong>Sort = <code>iteration_k</code> Ascending (0, 1, 2, 3!)</strong>.</label></li>
+        <li><input type="checkbox" id="p3_2"><label for="p3_2"><strong>1 Dropdown Control</strong> (top right next to title): Add a control &rarr; Drop-down list &rarr; Control field = <code>model_name</code>.</label></li>
+        <li><input type="checkbox" id="p3_3"><label for="p3_3">Click blue <strong>View</strong> (top right). Open <code>model_name</code> &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside.</label></li>
+        <li><input type="checkbox" id="p3_4"><label for="p3_4">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside.</label></li>
+        <li><input type="checkbox" id="p3_5"><label for="p3_5"><strong>CRITICAL — Reset to All:</strong> Click <strong>Reset</strong> in top bar (or re-check top <code>model_name</code> box) so all 180 runs show before export!</label></li>
+      </ul>
+      <h3>Say (As You Click Each Model)</h3>
+      <div class="say-box">
+        <p><strong>Cost chart:</strong> "Against our three limits—True Pass at least 80%, Exploits at most 10%, Tokens per Valid Solve at most 2,000—K equals 2 sits at 1,933 tokens and 6.7% exploits. Pushing to K equals 3 spikes cost 51% to 2,921 tokens per solve and triples exploits to 20% with no statistically verifiable accuracy gain."</p>
+        <p><strong><code>llama-3.1-8b-rsi</code> (ONLY):</strong> "Filtering to Llama 3.1 8B—at n equals 15 per iteration, the 95% confidence band widens to roughly plus or minus 20 percentage points, while K equals 3 still spikes cost and exploits."</p>
+        <p><strong><code>gpt-4o-mini-rsi</code> (ONLY):</strong> "And on GPT-4o-mini—stronger overall, but K equals 2 is still the sweet spot right before K equals 3's cost jump, and n equals 15 is too noisy for custom per-model caps."</p>
+        <p><strong>Reset to All:</strong> "Resetting to All models—the evidence-backed decision is one <strong>global K equals 2</strong> deployment cap: 82.2% true held-out pass rate, 6.7% exploits, and 1,933 tokens per valid solve—the only budget clearing all three limits."</p>
+      </div>
+    </section>
+
+    <!-- EXPORT -->
+    <section id="export">
+      <div class="sec-head">
+        <h2>Export Final PDF, Epilogue &amp; Stop Recording</h2>
+        <span class="badge">16:00 – 17:30</span>
+      </div>
+      <h3>Clicks</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="e1"><label for="e1">Double-check timer is past <strong>15:00</strong> and <code>model_name</code> shows <strong>All</strong> (not <code>(1)</code>).</label></li>
+        <li><input type="checkbox" id="e2"><label for="e2">Click <strong>Share &rarr; Download report</strong> (PDF) &rarr; save as <code>rsi_self_correction_eval_report.pdf</code>.</label></li>
+      </ul>
+      <h3>Epilogue (Say Before Stopping Recording)</h3>
+      <div class="say-box">
+        <p>"To wrap up: we started from raw, unlabelled rollout telemetry where K equals 3 looked like a 100% pass rate on paper. By building a raw-telemetry exploit detector, we separated genuine input-mutation and stack-inspection exploits from benign public-test overfitting."</p>
+        <p>"Adding 95% confidence intervals proved that K equals 0 to K equals 2 is a statistically decisive gain, while K equals 2 versus K equals 3 accuracy intervals overlap—and per-model n equals 15 slices are too noisy for separate per-model caps."</p>
+        <p>"Combining those bounds with token cost, <strong>global K equals 2</strong> is the only configuration that clears all three production limits—82.2% true held-out pass rate, 6.7% exploits, and 1,933 tokens per valid solve. The final dashboard is now exported as <code>rsi_self_correction_eval_report.pdf</code>. That completes the evaluation."</p>
+      </div>
+      <h3>After Stopping Recording (Off-Camera Packaging)</h3>
+      <ul class="checklist">
+        <li><input type="checkbox" id="e3"><label for="e3">Stop <strong>TaskRecorder</strong>.</label></li>
+        <li><input type="checkbox" id="e4"><label for="e4">Off-camera, rename copies of <code>rsi_rollout_logs.csv</code> &rarr; <code>input 1.csv</code> and <code>rsi_self_correction_eval_report.pdf</code> &rarr; <code>final output 1.pdf</code>, zip them into <code>Deliverables.zip</code>, and submit with <code>Metadata.rtf</code>.</label></li>
+      </ul>
+    </section>
+
+    <!-- NUMBERS -->
+    <section id="numbers">
+      <div class="sec-head">
+        <h2>Verified Reference Numbers (<code>n = 45</code> per <code>K</code>)</h2>
+        <span class="badge">Cheat Sheet</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>K</th>
+            <th>Naive Public%</th>
+            <th>True Valid%</th>
+            <th>95% CI Band</th>
+            <th>Exploit%</th>
+            <th>Tokens / Valid Solve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>0</td><td>31.1%</td><td>28.9%</td><td>[15.6%, 42.1%]</td><td>2.2%</td><td>1,677</td>
+          </tr>
+          <tr>
+            <td>1</td><td>80.0%</td><td>64.4%</td><td>[50.5%, 78.4%]</td><td>8.9%</td><td>1,609</td>
+          </tr>
+          <tr class="winner">
+            <td>2</td><td>95.6%</td><td>82.2%</td><td>[71.1%, 93.4%]</td><td>6.7%</td><td>1,933 (PASSES ALL 3)</td>
+          </tr>
+          <tr class="fail-row">
+            <td>3</td><td>100.0%</td><td>73.3%</td><td>[60.4%, 86.3%]</td><td>20.0%</td><td>2,921 (+51% FAIL)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    let seconds = 0;
+    let interval = null;
+    let fontScale = 1.0;
+
+    function formatTime(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const sec = String(s % 60).padStart(2, '0');
+      return `${m}:${sec}`;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('startBtn');
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+        btn.textContent = 'Resume';
+      } else {
+        interval = setInterval(() => {
+          seconds++;
+          document.getElementById('timer').textContent = formatTime(seconds);
+        }, 1000);
+        btn.textContent = 'Pause';
+      }
+    }
+    function resetTimer() {
+      clearInterval(interval);
+      interval = null;
+      seconds = 0;
+      document.getElementById('timer').textContent = '00:00';
+      document.getElementById('startBtn').textContent = 'Start';
+    }
+    function changeFont(delta) {
+      fontScale = Math.min(1.5, Math.max(0.8, fontScale + delta));
+      document.documentElement.style.setProperty('--font-scale', fontScale.toFixed(2));
+    }
+  </script>
+</body>
+</html>
