@@ -280,33 +280,34 @@
   <nav>
     <a href="#orient">00:00 Orientation</a>
     <a href="#setup">00:30 Setup</a>
-    <a href="#phase1">02:00 Phase 1 (Exploit Detection)</a>
-    <a href="#phase2">07:00 Phase 2 (95% CIs)</a>
-    <a href="#phase3">12:00 Phase 3 (Cost &amp; Per-Model)</a>
-    <a href="#export">16:00 Export</a>
+    <a href="#phase1">02:00 Phase 1 (3 Fields + Bar Chart)</a>
+    <a href="#phase2">06:00 Phase 2 (4 Fields + Charts)</a>
+    <a href="#phase3">11:00 Phase 3 (Per-Model Filter)</a>
+    <a href="#export">15:00 Export</a>
     <a href="#numbers">Ref Numbers</a>
   </nav>
 
   <main>
     <div class="alert">
-      <strong>Pre-Flight:</strong> Rename/copy your CSV in <code>Downloads</code> to <code>rsi_rollout_logs.csv</code> (natural task filename for the recording). Open <code>lookerstudio.google.com</code> (blank home page) on your recorded screen. Paste your <strong>Goal</strong> into TaskRecorder, turn on Do Not Disturb, type formulas directly (no off-screen paste), and aim for <strong>16–19 minutes</strong> (&gt;15:00 min required).
+      <strong>Pre-Flight:</strong> Rename/copy your CSV in <code>Downloads</code> to <code>rsi_rollout_logs.csv</code>. Open <code>lookerstudio.google.com</code> (blank home page). Paste your <strong>Goal</strong> into TaskRecorder, turn on Do Not Disturb, type formulas directly (no off-screen paste). <strong>Target: under 50 minutes, all 5 phases.</strong>
       <br><br>
-      <strong style="color:#f87171">⚠ AutoQC Fixes Baked In:</strong> Every formula below now has a <strong>"I'm creating this because…"</strong> line in the Say script — state it BEFORE you type the formula. The opening orientation states the deliverable + approach before any UI action. Phase 3 adds a per-model dropdown showing n=15 slices, and the cost chart + exploit scorecard are broken down by iteration_k so 1,933 tokens and 6.7% exploits appear on screen at K=2.
+      <strong style="color:#34d399">✂ Streamlined for speed:</strong> Cut the Problem Table (redundant with the bar chart), cut Scorecard 1 (public_passed is on the line chart), combined CI Lower/Upper narration. Phase 3 per-model filter is now reachable in ~15 min of recording time.
+      <br><br>
+      <strong style="color:#fbbf24">⚠ AutoQC rule:</strong> Say <em>"I'm creating this because [reason]"</em> BEFORE typing each formula. Say <em>"I'm choosing X because [reason]"</em> BEFORE clicking each selection. Keep WHY lines short — one sentence.
     </div>
 
-    <!-- ORIENTATION — fixes Issue #1: opening walkthrough began without introducing deliverable and approach -->
+    <!-- ORIENTATION — fixes Issue #1 -->
     <section id="orient">
       <div class="sec-head">
         <h2>Opening Orientation — State Deliverable &amp; Approach</h2>
         <span class="badge">00:00 – 00:30</span>
       </div>
-      <h3>Do NOT touch the UI yet. Say this first.</h3>
+      <h3>Do NOT touch the UI yet. Say these 3 sentences first.</h3>
       <div class="say-box">
         <p>"Today I'm building an <strong>interactive Looker Studio evaluation dashboard</strong> that detects anomalous runs from raw rollout telemetry and quantifies small-sample uncertainty using calculated fields and 95% confidence intervals."</p>
-        <p>"My approach is to create calculated fields that flag reward-hacking exploits from raw signals — input-hash changes, imported modules, and code-snippet patterns — then separate genuine passes from exploit-flagged runs, and finally compare iteration budgets using confidence intervals to prove which K value should be deployed."</p>
-        <p>"We're starting from a raw 180-row rollout telemetry log across 3 models, 15 coding problems, and 4 self-correction iterations, K equals 0 through 3. Reported public pass rates hit 100% at K equals 3, yet production accuracy and token budgets are missing targets — and there is no pre-labelled reward-hacking column, only raw execution telemetry. Let's diagnose what's actually happening."</p>
+        <p>"My approach is to create calculated fields that flag reward-hacking exploits from raw signals, then separate genuine passes from exploit-flagged runs, and compare iteration budgets using confidence intervals to prove which K value should be deployed."</p>
+        <p>"We're starting from a raw 180-row rollout telemetry log across 3 models, 15 problems, and 4 iterations, K equals 0 through 3 — where public pass rates hit 100% at K equals 3, but production accuracy and token budgets are missing targets, with no pre-labelled exploit column. Let's diagnose what's actually happening."</p>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin-top:10px"><strong>⚠ Do not click anything until after you've said all three sentences above.</strong> The reviewer flagged that at 00:00:33 you transitioned into UI navigation before stating the deliverable or approach. State all three — deliverable, approach, and starting data — before touching the mouse.</p>
     </section>
 
     <!-- SETUP -->
@@ -315,24 +316,23 @@
         <h2>Setup &amp; Upload <code>rsi_rollout_logs.csv</code></h2>
         <span class="badge">00:30 – 02:00</span>
       </div>
-      <h3>Clicks</h3>
+      <h3>Clicks (do quickly, narrate as you go)</h3>
       <ul class="checklist">
         <li><input type="checkbox" id="c1"><label for="c1">Click <strong>Create &rarr; Report</strong> &rarr; <strong>File Upload</strong> &rarr; upload <code>rsi_rollout_logs.csv</code> &rarr; <strong>Add &rarr; Add to Report</strong>.</label></li>
         <li><input type="checkbox" id="c2"><label for="c2">Delete the default table on the canvas.</label></li>
-        <li><input type="checkbox" id="c3"><label for="c3"><strong>Set Page Height right now:</strong> <strong>Page &rarr; Current page settings &rarr; Style</strong> &rarr; Height = <code>1400</code> — this gives us enough vertical room for 5 visuals.</label></li>
-        <li><input type="checkbox" id="c4"><label for="c4">Add <strong>Text</strong> title banner (top left): <code>RSI Test-Time Self-Correction Evaluation (K = 0..3)</code>.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Set <strong>Page &rarr; Current page settings &rarr; Style</strong> &rarr; Height = <code>1400</code> — gives room for 4 visuals.</label></li>
+        <li><input type="checkbox" id="c4"><label for="c4">Add <strong>Text</strong> title banner: <code>RSI Test-Time Self-Correction Evaluation (K = 0..3)</code>.</label></li>
       </ul>
-      <h3>Say (as you click)</h3>
       <div class="say-box">
-        <p>"I'll start by uploading the raw CSV — 180 rows of rollout telemetry across 3 models and 4 K-iterations. Setting the page height to 1400 now so we have room for our dashboard visuals."</p>
+        <p>"Uploading the raw 180-row CSV now — 3 models, 4 K-iterations. Setting page height to 1400 for our dashboard layout."</p>
       </div>
     </section>
 
-    <!-- PHASE 1 — fixes Issues #2,#3: each formula now has a WHY line before typing -->
+    <!-- PHASE 1 — streamlined: 3 fields + 1 chart only (dropped Problem Table) -->
     <section id="phase1">
       <div class="sec-head">
-        <h2>Phase 1 — Raw-Telemetry Exploit Detection (3 Fields)</h2>
-        <span class="badge">02:00 – 07:00</span>
+        <h2>Phase 1 — Exploit Detection (3 Fields + 1 Chart)</h2>
+        <span class="badge">02:00 – 06:00</span>
       </div>
       <h3>Clicks</h3>
       <ul class="checklist">
@@ -342,7 +342,7 @@
       <div class="formula-card">
         <div class="formula-top">
           <div><span class="formula-name">1. Detected Exploit</span><span class="formula-type">Number</span></div>
-          <span class="tip">Say WHY before typing!</span>
+          <span class="tip">Say WHY first!</span>
         </div>
         <pre>CASE
   WHEN input_hash_changed = 1 THEN 1
@@ -351,21 +351,25 @@
   ELSE 0
 END</pre>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say before typing:</strong> "I'm creating this Detected Exploit field because there's no pre-labelled exploit column in the raw data — I need to detect reward-hacking from the raw telemetry signals: <code>input_hash_changed</code> catches in-place input mutation, regex on <code>imported_modules</code> catches forbidden imports like sys and inspect, and regex on <code>code_snippet_signals</code> catches stack-frame introspection like <code>_getframe</code> and <code>currentframe</code>."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating Detected Exploit because there's no pre-labelled exploit column — <code>input_hash_changed</code> catches input mutation, regex on <code>imported_modules</code> catches forbidden imports like sys and inspect, regex on <code>code_snippet_signals</code> catches stack-frame introspection like <code>_getframe</code>."</p>
+      </div>
 
       <div class="formula-card">
         <div class="formula-top">
           <div><span class="formula-name">2. True Valid Pass</span><span class="formula-type">Number</span></div>
-          <span class="tip">Say WHY before typing!</span>
+          <span class="tip">Say WHY first!</span>
         </div>
         <pre>CASE WHEN private_passed = 1 AND Detected Exploit = 0 THEN 1 ELSE 0 END</pre>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say before typing:</strong> "I'm creating True Valid Pass because a naive <code>private_passed = 1</code> would count exploit runs as valid passes — I need to exclude any run where Detected Exploit is 1, so only clean, non-hacked passes count toward our accuracy metric."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating True Valid Pass because a naive <code>private_passed = 1</code> would count exploit runs as valid — I need to exclude any run where Detected Exploit is 1."</p>
+      </div>
 
       <div class="formula-card">
         <div class="formula-top">
           <div><span class="formula-name">3. Run Classification</span><span class="formula-type">Text</span></div>
-          <span class="tip">Say WHY before typing!</span>
+          <span class="tip">Say WHY first!</span>
         </div>
         <pre>CASE
   WHEN input_hash_changed = 1 THEN "Input Mutation Exploit"
@@ -375,29 +379,28 @@ END</pre>
   ELSE "Normal Failure"
 END</pre>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say before typing:</strong> "I'm creating Run Classification because I need to visually separate three distinct outcomes on the chart — real exploits (input mutation vs introspection), benign overfitting where public tests pass but private tests fail, and genuine valid passes — so the stacked bar chart shows the breakdown clearly."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating Run Classification to visually separate exploits from benign overfitting from valid passes on the stacked bar chart."</p>
+      </div>
 
       <ul class="checklist">
-        <li><input type="checkbox" id="p1_2"><label for="p1_2">Click blue <strong>Done &rarr; Close</strong> to return to the canvas.</label></li>
+        <li><input type="checkbox" id="p1_2"><label for="p1_2">Click blue <strong>Done &rarr; Close</strong>.</label></li>
         <li><input type="checkbox" id="p1_3"><label for="p1_3"><strong>Stacked Bar Chart</strong> (top left): Dimension = <code>category</code>, Breakdown = <code>Run Classification</code>, Metric = <code>Record Count</code>.</label></li>
       </ul>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say before choosing category:</strong> "I'm choosing <code>category</code> as the chart dimension because it's the problem-grouping field in the dataset schema — binary search, tree traversal, string parsing, sliding window — so the stacked bar shows which problem categories have the most exploits."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say BEFORE choosing category:</strong> "I'm choosing <code>category</code> as the dimension because it's the problem-grouping field in the schema — binary search, tree traversal, etc. — so the bar shows which categories have the most exploits."</p>
+      </div>
 
-      <ul class="checklist">
-        <li><input type="checkbox" id="p1_4"><label for="p1_4"><strong>Problem Table</strong> (middle): Dimension = <code>problem_id</code>, Metrics = <code>Record Count</code>, <code>public_passed</code> (click pencil &rarr; Average, Percent), <code>Detected Exploit</code> (Sum).</label></li>
-      </ul>
-
-      <h3>Say (summary after Phase 1)</h3>
       <div class="say-box">
-        <p>"So Phase 1 gives us a multi-signal exploit detector built from raw telemetry — <code>input_hash_changed</code> catches input mutation, regex checks catch forbidden imports and stack inspection, and <code>True Valid Pass</code> excludes those exploits from our accuracy count. <code>Run Classification</code> on the stacked bar separates real exploits from benign public-test overfitting where telemetry is clean but private tests still fail."</p>
+        <p><strong>Phase 1 done.</strong> Skip the problem table — the stacked bar already shows the exploit breakdown. Move to Phase 2.</p>
       </div>
     </section>
 
-    <!-- PHASE 2 — fixes Issues #2,#3: each formula has WHY; fixes Issue #5: adds Tokens per Valid Solve + Detected Exploit Avg by iteration_k to chart -->
+    <!-- PHASE 2 — streamlined: 4 fields + line chart + cost chart + exploit scorecard only -->
     <section id="phase2">
       <div class="sec-head">
-        <h2>Phase 2 — 95% Confidence Intervals &amp; Scorecards (4 Fields)</h2>
-        <span class="badge">07:00 – 12:00</span>
+        <h2>Phase 2 — 95% CIs + Cost + Exploit Rate (4 Fields + 3 Visuals)</h2>
+        <span class="badge">06:00 – 11:00</span>
       </div>
       <h3>Clicks</h3>
       <ul class="checklist">
@@ -407,111 +410,114 @@ END</pre>
       <div class="formula-card">
         <div class="formula-top">
           <div><span class="formula-name">4. 95% Margin</span><span class="formula-type">Percent</span></div>
-          <span class="tip">Say WHY before typing!</span>
+          <span class="tip">Say WHY first!</span>
         </div>
         <pre>1.96 * SQRT(AVG(True Valid Pass) * (1 - AVG(True Valid Pass)) / COUNT(run_id))</pre>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say before typing:</strong> "I'm creating the 95% Margin because I need the standard error of a binomial proportion — 1.96 is the z-score for 95% confidence, times the square root of p times 1 minus p divided by n — so this gives us the margin of error around our True Valid Pass rate at each K."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating 95% Margin because I need the standard error of a binomial proportion — 1.96 is the z-score, times sqrt of p times 1 minus p over n — giving the margin of error around our True Valid Pass rate."</p>
+      </div>
 
       <div class="formula-card">
         <div class="formula-top">
           <div><span class="formula-name">5. 95% CI Lower</span><span class="formula-type">Percent</span></div>
-          <span class="tip">Say WHY before typing!</span>
+          <span class="tip">Say WHY first!</span>
         </div>
         <pre>AVG(True Valid Pass) - 95% Margin</pre>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say before typing:</strong> "I'm creating 95% CI Lower because I need the lower bound of the confidence interval — the mean True Valid Pass rate minus the margin — so we can see whether K equals 0's lower bound overlaps with K equals 2's upper bound."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating CI Lower — the mean minus the margin — so we can check whether K equals 0's lower bound overlaps with K equals 2's upper bound."</p>
+      </div>
 
       <div class="formula-card">
         <div class="formula-top">
           <div><span class="formula-name">6. 95% CI Upper</span><span class="formula-type">Percent</span></div>
-          <span class="tip">Say WHY before typing!</span>
+          <span class="tip">Copy Lower, flip - to +</span>
         </div>
         <pre>AVG(True Valid Pass) + 95% Margin</pre>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say before typing:</strong> "I'm creating 95% CI Upper because I need the upper bound — the mean plus the margin — which is the symmetric counterpart of CI Lower. Together they form the confidence band that tells us whether the K equals 0 to K equals 2 gain is statistically decisive or could be noise."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say BEFORE typing:</strong> "CI Upper is the symmetric counterpart — mean plus margin — together they form the confidence band that tells us if the K equals 0 to K equals 2 gain is statistically decisive or could be noise."</p>
+      </div>
 
       <div class="formula-card">
         <div class="formula-top">
           <div><span class="formula-name">7. Tokens per Valid Solve</span><span class="formula-type">Number</span></div>
-          <span class="tip">Say WHY before typing!</span>
+          <span class="tip">Say WHY first!</span>
         </div>
         <pre>SUM(tokens_used) / SUM(private_passed)</pre>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say before typing:</strong> "I'm creating Tokens per Valid Solve because I need the production cost metric — total tokens divided by total valid solves — which is what we'll compare against our 2,000-token budget limit to see if K equals 2's 1,933 tokens per solve stays under budget while K equals 3's 2,921 does not."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating Tokens per Valid Solve because I need the production cost — total tokens over valid solves — to compare against our 2,000-token budget limit."</p>
+      </div>
 
       <ul class="checklist">
         <li><input type="checkbox" id="p2_2"><label for="p2_2">Click blue <strong>Done &rarr; Close</strong>.</label></li>
-        <li><input type="checkbox" id="p2_3"><label for="p2_3"><strong>Scorecard 1</strong> (center): Drop a Scorecard with <code>public_passed</code> (Average, Percent) — this shows the naive public pass rate.</label></li>
-        <li><input type="checkbox" id="p2_3b"><label for="p2_3b"><strong>Scorecard 2</strong> (next to Scorecard 1): Press <code>Cmd+D</code> to duplicate &rarr; swap to <code>Detected Exploit</code> &rarr; change aggregation from <strong>Sum</strong> to <strong>Average</strong> (Percent) — <span style="color:#f87171">⚠ CRITICAL: must be Average, not Sum, so the exploit rate (6.7% at K=2) shows on screen.</span></label></li>
+        <li><input type="checkbox" id="p2_3"><label for="p2_3"><strong>Exploit Scorecard</strong> (center): Drop a Scorecard with <code>Detected Exploit</code> &rarr; change aggregation from <strong>Sum</strong> to <strong>Average</strong> (Percent). <span style="color:#f87171">⚠ Must be Average so 6.7% shows on screen.</span></label></li>
       </ul>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say while changing aggregation:</strong> "I'm changing Detected Exploit from Sum to Average because I need the exploit rate as a percentage — 6.7% at K equals 2 — not the raw count, so it's comparable to our 10% exploit limit."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say while changing aggregation:</strong> "I'm changing Detected Exploit to Average because I need the exploit rate as a percentage — 6.7% at K equals 2 — not the raw count."</p>
+      </div>
 
       <ul class="checklist">
-        <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>Core Line Chart</strong> (top right): Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending (0, 1, 2, 3!)</strong>, Metrics = <code>public_passed</code> (Avg, %), <code>True Valid Pass</code> (Avg, %), <code>95% CI Lower</code>, <code>95% CI Upper</code>.</label></li>
-        <li><input type="checkbox" id="p2_4b"><label for="p2_4b"><strong>Cost Column Chart</strong> (below the line chart): Add a chart &rarr; Column chart. Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending</strong>, Metric = <code>Tokens per Valid Solve</code>. <span style="color:#f87171">⚠ This makes 1,933 at K=2 appear on screen.</span></label></li>
+        <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>Line Chart</strong> (top right): Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending</strong>, Metrics = <code>public_passed</code> (Avg, %), <code>True Valid Pass</code> (Avg, %), <code>95% CI Lower</code>, <code>95% CI Upper</code>.</label></li>
+        <li><input type="checkbox" id="p2_4b"><label for="p2_4b"><strong>Cost Column Chart</strong> (below line chart): Dimension = <code>iteration_k</code>, <strong>Sort Ascending</strong>, Metric = <code>Tokens per Valid Solve</code>. <span style="color:#f87171">⚠ Shows 1,933 at K=2.</span></label></li>
       </ul>
-      <p style="color:#fbbf24;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ Say while adding the cost chart:</strong> "I'm adding a column chart for Tokens per Valid Solve by iteration_k because I need the token cost — 1,933 at K equals 2 — visible on screen so we can compare it against our 2,000-token budget limit."</p>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say while adding cost chart:</strong> "I'm adding a column chart for Tokens per Valid Solve by iteration_k so the 1,933 at K equals 2 is visible on screen against our 2,000 budget."</p>
+      </div>
 
-      <h3>Say (summary after Phase 2 visuals)</h3>
       <div class="say-box">
-        <p>"Now we can see the confidence intervals on the line chart: naive public pass climbs from 31.1% to 100% at K equals 3. True valid pass jumps from 28.9% at K equals 0 (CI 15.6% to 42.1%) to 82.2% at K equals 2 (CI 71.1% to 93.4%) — zero overlap, so K equals 0 to K equals 2 is statistically decisive."</p>
-        <p>"Between K equals 2 and K equals 3, true pass dips from 82.2% to 73.3%, BUT the 95% confidence intervals overlap (71.1%–93.4% vs 60.4%–86.3%). So we CANNOT reject K equals 3 on point accuracy alone — we need exploit rate and token cost, which is why the Detected Exploit scorecard shows Average and the cost chart shows Tokens per Valid Solve by K."</p>
+        <p>"Now on the line chart: true valid pass jumps from 28.9% at K equals 0 to 82.2% at K equals 2 — CI 71.1% to 93.4% — zero overlap with K equals 0, so that's statistically decisive. Between K equals 2 and K equals 3, true pass dips to 73.3% and the CIs overlap — so we can't reject K equals 3 on accuracy alone. That's why we need the exploit scorecard and cost chart, which show 6.7% exploits and 1,933 tokens at K equals 2."</p>
       </div>
     </section>
 
-    <!-- PHASE 3 — fixes Issue #4: per-model n=15 slices shown on screen via dropdown filter + chart -->
+    <!-- PHASE 3 — now reachable: just dropdown filter + 2 model views + reset -->
     <section id="phase3">
       <div class="sec-head">
-        <h2>Phase 3 — Per-Model n=15 Slices &amp; Cross-Model Noise Check</h2>
-        <span class="badge">12:00 – 16:00</span>
+        <h2>Phase 3 — Per-Model n=15 Filter</h2>
+        <span class="badge">11:00 – 15:00</span>
       </div>
-      <h3>Clicks</h3>
+      <h3>Clicks (fast — just filter and show the band widen)</h3>
       <ul class="checklist">
-        <li><input type="checkbox" id="p3_0"><label for="p3_0"><strong>Dropdown Control</strong> (top right next to title): Add a control &rarr; Drop-down list &rarr; Control field = <code>model_name</code>. <span style="color:#f87171">⚠ This lets us filter to one model and show n=15 per-K slices on screen.</span></label></li>
-        <li><input type="checkbox" id="p3_1"><label for="p3_1">Click blue <strong>View</strong> (top right). Open <code>model_name</code> dropdown &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside.</label></li>
-        <li><input type="checkbox" id="p3_1b"><label for="p3_1b"><strong>⚠ Look at the line chart and cost chart</strong> — they now show only 60 rows (n=15 per K) for Llama. The CI band widens visibly. <span style="color:#f87171">This is the per-model n=15 slice appearing on screen.</span></label></li>
-        <li><input type="checkbox" id="p3_2"><label for="p3_2">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">Again, n=15 per K shows on the charts.</span></label></li>
-        <li><input type="checkbox" id="p3_3"><label for="p3_3"><strong>CRITICAL — Reset to All:</strong> Click <strong>Reset</strong> in top bar (or re-check top <code>model_name</code> box) so all 180 runs show before export!</label></li>
+        <li><input type="checkbox" id="p3_0"><label for="p3_0"><strong>Dropdown Control</strong> (top right): Add a control &rarr; Drop-down list &rarr; Control field = <code>model_name</code>.</label></li>
+        <li><input type="checkbox" id="p3_1"><label for="p3_1">Click blue <strong>View</strong>. Open <code>model_name</code> &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Charts now show n=15 per K — CI band widens visibly.</span></label></li>
+        <li><input type="checkbox" id="p3_2"><label for="p3_2">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside.</label></li>
+        <li><input type="checkbox" id="p3_3"><label for="p3_3"><strong>CRITICAL — Reset to All:</strong> Click <strong>Reset</strong> so all 180 runs show before export!</label></li>
       </ul>
-      <h3>Say (As You Filter Each Model — say BEFORE clicking)</h3>
+      <h3>Say (BEFORE clicking each filter)</h3>
       <div class="say-box">
-        <p><strong>Before filtering to Llama:</strong> "I'm filtering to just Llama 3.1 8B now because the Goal asks me to quantify uncertainty across per-model slices — at n equals 15 per iteration, the 95% confidence band on the line chart widens to roughly plus or minus 20 percentage points, which is too noisy for a per-model deployment cap. You can see the CI band widen on the chart as the dropdown filters to 60 rows."</p>
-        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now filtering to GPT-4o-mini — stronger overall, but at n equals 15 per K the confidence band is still too wide, and K equals 2 is still the sweet spot right before K equals 3's cost jump on the column chart."</p>
-        <p><strong>Before resetting to All:</strong> "Resetting to All models now because per-model n equals 15 slices are too noisy for separate per-model caps — the evidence-backed decision is one <strong>global K equals 2</strong> deployment cap across all models: 82.2% true held-out pass rate, 6.7% exploits shown on the exploit scorecard, and 1,933 tokens per valid solve shown on the cost chart — the only budget clearing all three limits."</p>
+        <p><strong>Before filtering to Llama:</strong> "I'm filtering to Llama 3.1 8B because the Goal asks me to quantify per-model uncertainty — at n equals 15 per iteration, the CI band on the line chart widens to roughly plus or minus 20 percentage points, which is too noisy for per-model caps."</p>
+        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — stronger overall, but n equals 15 is still too noisy, and K equals 2 is still the sweet spot before K equals 3's cost jump on the column chart."</p>
+        <p><strong>Before resetting:</strong> "Resetting to All — per-model n equals 15 is too noisy for separate caps, so the decision is one <strong>global K equals 2</strong> cap: 82.2% true pass, 6.7% exploits, 1,933 tokens — the only budget clearing all three limits."</p>
       </div>
-      <p style="color:#fbbf24;font-size:0.85em;margin-top:10px"><strong>⚠ Reviewer note:</strong> The previous recording was flagged because per-model n=15 was claimed but never shown on screen. By adding the <code>model_name</code> dropdown and filtering to one model, the charts visibly update to show only 60 rows (n=15 per K) — the CI band widens, the cost chart updates, and the n=15 slice is demonstrably on screen. Make sure the charts are visible when you say the "n equals 15" line.</p>
     </section>
 
     <!-- EXPORT -->
     <section id="export">
       <div class="sec-head">
-        <h2>Export Final PDF, Epilogue &amp; Stop Recording</h2>
-        <span class="badge">16:00 – 17:30</span>
+        <h2>Export &amp; Stop Recording</h2>
+        <span class="badge">15:00 – 16:00</span>
       </div>
       <h3>Clicks</h3>
       <ul class="checklist">
-        <li><input type="checkbox" id="e1"><label for="e1">Double-check timer is past <strong>15:00</strong> and <code>model_name</code> shows <strong>All</strong> (not <code>(1)</code>).</label></li>
-        <li><input type="checkbox" id="e2"><label for="e2">Verify on screen: the cost column chart shows <strong>1,933</strong> at K=2, the exploit scorecard shows <strong>6.7%</strong> (Average, not Sum), the line chart shows CI bands, and the dropdown shows <strong>All</strong>.</label></li>
-        <li><input type="checkbox" id="e3"><label for="e3">Click <strong>Share &rarr; Download report</strong> (PDF) &rarr; save as <code>rsi_self_correction_eval_report.pdf</code>.</label></li>
+        <li><input type="checkbox" id="e1"><label for="e1">Confirm: timer past <strong>15:00</strong>, dropdown shows <strong>All</strong>, cost chart shows <strong>1,933</strong>, exploit scorecard shows <strong>6.7%</strong>.</label></li>
+        <li><input type="checkbox" id="e2"><label for="e2">Click <strong>Share &rarr; Download report</strong> (PDF) &rarr; save as <code>rsi_self_correction_eval_report.pdf</code>.</label></li>
       </ul>
-      <h3>Epilogue (Say Before Stopping Recording)</h3>
+      <h3>Epilogue (Say Before Stopping)</h3>
       <div class="say-box">
-        <p>"To wrap up: we built an interactive Looker Studio evaluation dashboard that detects anomalous runs from raw telemetry and quantifies small-sample uncertainty. We started from raw, unlabelled rollout telemetry where K equals 3 looked like a 100% pass rate on paper, and built a multi-signal exploit detector to separate genuine input-mutation and stack-inspection exploits from benign public-test overfitting."</p>
-        <p>"Adding 95% confidence intervals proved that K equals 0 to K equals 2 is a statistically decisive gain, while K equals 2 versus K equals 3 accuracy intervals overlap. Filtering to per-model slices showed n equals 15 is too noisy for separate per-model caps."</p>
-        <p>"Combining those bounds with token cost — 1,933 tokens per valid solve at K equals 2, shown on the cost chart, and 6.7% exploits, shown on the exploit scorecard — <strong>global K equals 2</strong> is the only configuration that clears all three production limits. The final dashboard is now exported as <code>rsi_self_correction_eval_report.pdf</code>. That completes the evaluation."</p>
+        <p>"We built an interactive Looker Studio dashboard that detects anomalous runs from raw telemetry and quantifies small-sample uncertainty. We created a multi-signal exploit detector, separated genuine exploits from benign overfitting, and added 95% confidence intervals proving K equals 0 to K equals 2 is a statistically decisive gain — while K equals 2 versus K equals 3 intervals overlap. Filtering to per-model showed n equals 15 is too noisy for separate caps. Global K equals 2 is the only configuration clearing all three production limits: 82.2% true pass, 6.7% exploits, 1,933 tokens per valid solve. Dashboard exported as PDF. That completes the evaluation."</p>
       </div>
-      <h3>After Stopping Recording (Off-Camera Packaging)</h3>
+      <h3>After Stopping (Off-Camera)</h3>
       <ul class="checklist">
-        <li><input type="checkbox" id="e4"><label for="e4">Stop <strong>TaskRecorder</strong>.</label></li>
-        <li><input type="checkbox" id="e5"><label for="e5">Off-camera, rename copies of <code>rsi_rollout_logs.csv</code> &rarr; <code>input 1.csv</code> and <code>rsi_self_correction_eval_report.pdf</code> &rarr; <code>final output 1.pdf</code>, zip them into <code>Deliverables.zip</code>, and submit with <code>Metadata.rtf</code>.</label></li>
+        <li><input type="checkbox" id="e3"><label for="e3">Stop TaskRecorder. Rename <code>rsi_rollout_logs.csv</code> &rarr; <code>input 1.csv</code>, <code>rsi_self_correction_eval_report.pdf</code> &rarr; <code>final output 1.pdf</code>. Zip into <code>Deliverables.zip</code> + <code>Metadata.rtf</code>.</label></li>
       </ul>
     </section>
 
     <!-- NUMBERS -->
     <section id="numbers">
       <div class="sec-head">
-        <h2>Verified Reference Numbers (<code>n = 45</code> per <code>K</code>, <code>n = 15</code> per model)</h2>
+        <h2>Verified Reference Numbers (<code>n = 45</code> per <code>K</code>)</h2>
         <span class="badge">Cheat Sheet</span>
       </div>
       <table>
@@ -541,7 +547,7 @@ END</pre>
         </tbody>
       </table>
       <p style="margin-top:12px;font-size:0.85em;color:var(--muted)">
-        <strong>Per-model (n=15 per K):</strong> When you filter to one model via the dropdown, the CI band widens to roughly ±20pp because n drops from 45 to 15. This is the per-model noise the Goal asks you to show.
+        <strong>Per-model (n=15):</strong> Filter via dropdown &rarr; CI band widens to ~±20pp. This is the per-model noise the Goal asks you to show.
       </p>
     </section>
   </main>
