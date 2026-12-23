@@ -305,8 +305,8 @@
       <h3>Do NOT touch the UI yet. Say these 3 sentences first.</h3>
       <div class="say-box">
         <p>"Today I'm building an <strong>interactive Looker Studio evaluation dashboard</strong> that detects anomalous runs from raw rollout telemetry and quantifies small-sample uncertainty using calculated fields and 95% confidence intervals."</p>
-        <p>"My approach is to create calculated fields that flag reward-hacking exploits from raw signals, then separate genuine passes from exploit-flagged runs, and compare iteration budgets using confidence intervals to prove which K value should be deployed."</p>
-        <p>"We're starting from a raw 180-row rollout telemetry log across 3 models, 15 problems, and 4 iterations, K equals 0 through 3 — where public pass rates hit 100% at K equals 3, but production accuracy and token budgets are missing targets, with no pre-labelled exploit column. Let's diagnose what's actually happening."</p>
+        <p>"My approach is to create calculated fields that flag reward-hacking exploits from raw signals, then separate genuine passes from exploit-flagged runs, and compare iteration budgets — K equals 1, K equals 2, or K equals 3 — against three production limits: True Held-Out Pass Rate at least 80% with statistically significant lift over K equals 0, Telemetry-Detected Exploit Rate at most 10%, and Tokens per Valid Solve at most 2,000."</p>
+        <p>"We're starting from a raw 180-row rollout telemetry log across 3 models, 15 problems, and 4 iterations, K equals 0 through 3 — where public pass rates hit 100% at K equals 3, but production accuracy and token budgets are missing targets, with no pre-labelled exploit column and no personal or confidential data. Let's diagnose what's actually happening."</p>
       </div>
     </section>
 
@@ -336,7 +336,7 @@
       </div>
       <h3>Clicks</h3>
       <ul class="checklist">
-        <li><input type="checkbox" id="p1_1"><label for="p1_1">Open <strong>Resource &rarr; Manage added data sources &rarr; Edit &rarr; Add a field</strong>.</label></li>
+        <li><input type="checkbox" id="p1_1"><label for="p1_1">Open <strong>Resource &rarr; Manage added data sources &rarr; Edit &rarr; Add a field</strong>. <span style="color:#fbbf24">First, briefly scroll through the raw columns — <code>input_hash_changed</code>, <code>imported_modules</code>, <code>code_snippet_signals</code>, <code>public_exec_ms</code> — so the viewer sees they're unlabelled telemetry.</span></label></li>
       </ul>
 
       <div class="formula-card">
@@ -392,7 +392,7 @@ END</pre>
       </div>
 
       <div class="say-box">
-        <p><strong>Phase 1 done.</strong> Skip the problem table — the stacked bar already shows the exploit breakdown. Move to Phase 2.</p>
+        <p><strong>Phase 1 done.</strong> "This exposes the conflict: K equals 3 hits 100% public pass rate only because telemetry-detected exploits triple from 6.7% to 20.0%, while benign public-test overfitting — like <code>prob_02_search_rotated</code>, where telemetry is clean but private tests still fail — persists separately." Skip the problem table — the stacked bar already shows the exploit breakdown. Move to Phase 2.</p>
       </div>
     </section>
 
@@ -468,7 +468,7 @@ END</pre>
       </div>
 
       <div class="say-box">
-        <p>"Now on the line chart: true valid pass jumps from 28.9% at K equals 0 to 82.2% at K equals 2 — CI 71.1% to 93.4% — zero overlap with K equals 0, so that's statistically decisive. Between K equals 2 and K equals 3, true pass dips to 73.3% and the CIs overlap — so we can't reject K equals 3 on accuracy alone. That's why we need the exploit scorecard and cost chart, which show 6.7% exploits and 1,933 tokens at K equals 2."</p>
+        <p>"Now on the line chart: K equals 1 reaches only 64.4% true valid pass — CI 50.5% to 78.4% — which <strong>misses our 80% accuracy floor</strong>, so K equals 1 is eliminated. K equals 2 jumps to 82.2% — CI 71.1% to 93.4% — zero overlap with K equals 0, so that's a statistically significant lift. But between K equals 2 and K equals 3, true pass dips to 73.3% and the CIs overlap — 71.1% to 93.4% vs 60.4% to 86.3% — so we can't reject K equals 3 on accuracy alone. That's why we need the exploit scorecard and cost chart: K equals 3 shows 20.0% exploits — violating our 10% limit — and 2,921 tokens — violating our 2,000 limit — while K equals 2 shows 6.7% exploits and 1,933 tokens, clearing all three limits."</p>
       </div>
     </section>
 
@@ -487,9 +487,9 @@ END</pre>
       </ul>
       <h3>Say (BEFORE clicking each filter)</h3>
       <div class="say-box">
-        <p><strong>Before filtering to Llama:</strong> "I'm filtering to Llama 3.1 8B because the Goal asks me to quantify per-model uncertainty — at n equals 15 per iteration, the CI band on the line chart widens to roughly plus or minus 20 percentage points, which is too noisy for per-model caps."</p>
-        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — stronger overall, but n equals 15 is still too noisy, and K equals 2 is still the sweet spot before K equals 3's cost jump on the column chart."</p>
-        <p><strong>Before resetting:</strong> "Resetting to All — per-model n equals 15 is too noisy for separate caps, so the decision is one <strong>global K equals 2</strong> cap: 82.2% true pass, 6.7% exploits, 1,933 tokens — the only budget clearing all three limits."</p>
+        <p><strong>Before filtering to Llama:</strong> "I'm filtering to Llama 3.1 8B because the Goal asks me to quantify per-model uncertainty — at n equals 15 per iteration, the 95% CI margins widen to plus or minus 20.2 percentage points, which would overfit noise if we set per-model caps."</p>
+        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — stronger overall, but n equals 15 is still too noisy at plus or minus 20.2 percentage points, and K equals 2 is still the sweet spot before K equals 3's cost jump on the column chart."</p>
+        <p><strong>Before resetting:</strong> "Resetting to All — per-model n equals 15 slices overfit noise at plus or minus 20.2 percentage points, so the decision is one <strong>global K equals 2</strong> cap: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, 1,933 tokens — the only budget clearing all three limits."</p>
       </div>
     </section>
 
@@ -506,7 +506,7 @@ END</pre>
       </ul>
       <h3>Epilogue (Say Before Stopping)</h3>
       <div class="say-box">
-        <p>"We built an interactive Looker Studio dashboard that detects anomalous runs from raw telemetry and quantifies small-sample uncertainty. We created a multi-signal exploit detector, separated genuine exploits from benign overfitting, and added 95% confidence intervals proving K equals 0 to K equals 2 is a statistically decisive gain — while K equals 2 versus K equals 3 intervals overlap. Filtering to per-model showed n equals 15 is too noisy for separate caps. Global K equals 2 is the only configuration clearing all three production limits: 82.2% true pass, 6.7% exploits, 1,933 tokens per valid solve. Dashboard exported as PDF. That completes the evaluation."</p>
+        <p>"We built an interactive Looker Studio dashboard that detects anomalous runs from raw telemetry and quantifies small-sample uncertainty. A multi-signal exploit detector separated genuine exploits from benign overfitting — exposing that K equals 3's 100% public pass rate is inflated by exploits tripling to 20%. 95% confidence intervals proved K equals 0 to K equals 2 is a statistically significant lift, while K equals 1 misses the 80% floor at 64.4% and K equals 2 versus K equals 3 intervals overlap. Filtering to per-model slices showed n equals 15 margins widen to plus or minus 20.2 percentage points — per-model caps would overfit noise. Global K equals 2 is the only configuration clearing all three production limits: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, and 1,933 tokens per valid solve. Dashboard exported as PDF. That completes the evaluation."</p>
       </div>
       <h3>After Stopping (Off-Camera)</h3>
       <ul class="checklist">
