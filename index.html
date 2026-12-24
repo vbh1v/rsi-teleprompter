@@ -324,7 +324,7 @@
       <ul class="checklist">
         <li><input type="checkbox" id="c1"><label for="c1">Click <strong>Create &rarr; Report</strong> &rarr; <strong>File Upload</strong> &rarr; upload <code>rsi_rollout_logs.csv</code> &rarr; <strong>Add &rarr; Add to Report</strong>.</label></li>
         <li><input type="checkbox" id="c2"><label for="c2">Delete the default table on the canvas.</label></li>
-        <li><input type="checkbox" id="c3"><label for="c3">Set <strong>Page &rarr; Current page settings &rarr; Style</strong> &rarr; Height = <code>1400</code> — gives room for 4 visuals.</label></li>
+        <li><input type="checkbox" id="c3"><label for="c3">Set <strong>Page &rarr; Current page settings &rarr; Style</strong> &rarr; Height = <code>1400</code> — gives room for 3 visuals.</label></li>
         <li><input type="checkbox" id="c4"><label for="c4">Add <strong>Text</strong> title banner: <code>RSI Test-Time Self-Correction Evaluation (K = 0..3)</code>.</label></li>
       </ul>
       <div class="say-box">
@@ -404,7 +404,7 @@ END</pre>
     <!-- PHASE 2 — streamlined: 4 fields + line chart + cost chart + exploit scorecard only -->
     <section id="phase2">
       <div class="sec-head">
-        <h2>Phase 2 — 95% CIs + Cost + Exploit Rate (4 Fields + 3 Visuals)</h2>
+        <h2>Phase 2 — 95% CIs + Cost + Exploit Rate (4 Fields + 2 Visuals)</h2>
         <span class="badge">06:00 – 11:00</span>
       </div>
       <h3>Clicks</h3>
@@ -517,7 +517,7 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       <h3>Say (BEFORE clicking each filter)</h3>
       <div class="say-box">
         <p><strong>Before filtering to Llama:</strong> "I'm filtering to Llama 3.1 8B because the Goal asks me to quantify per-model uncertainty — at n equals 15 per iteration, the 95% CI margins widen to plus or minus 20.2 percentage points, which would overfit noise if we set per-model caps."</p>
-        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — stronger overall, but n equals 15 is still too noisy at plus or minus 20.2 percentage points, and K equals 2 is still the sweet spot before K equals 3's cost jump on the column chart."</p>
+        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — stronger overall, but n equals 15 is still too noisy at plus or minus 20.2 percentage points, and K equals 2 is still the sweet spot before K equals 3's cost jump in the table."</p>
         <p><strong>Before resetting:</strong> "Resetting to All — per-model n equals 15 slices overfit noise at plus or minus 20.2 percentage points, so the decision is one <strong>global K equals 2</strong> cap: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, 1,933 tokens — the only budget clearing all three limits."</p>
       </div>
     </section>
