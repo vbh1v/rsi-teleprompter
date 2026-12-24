@@ -293,7 +293,11 @@
       <br><br>
       <strong style="color:#34d399">✂ Streamlined for speed:</strong> Cut the Problem Table (redundant with the bar chart), cut Scorecard 1 (public_passed is on the line chart), combined CI Lower/Upper narration. Phase 3 per-model filter is now reachable in ~15 min of recording time.
       <br><br>
-      <strong style="color:#fbbf24">⚠ AutoQC rule:</strong> Say <em>"I'm creating this because [reason]"</em> BEFORE typing each formula. Say <em>"I'm choosing X because [reason]"</em> BEFORE clicking each selection. Keep WHY lines short — one sentence.
+      <strong style="color:#f87171">⚠ Reviewer growth notes (fix these):</strong> Say the location of each control briefly — one word — then spend your words on <em>why</em>. The previous recording had too much "towards the left and towards the top" cursor narration. Also, the epilogue must include a challenge or weakness — not just repeat the results.
+      <br><br>
+      <strong style="color:#f87171">⚠ PDF packaging fix:</strong> Use the PDF downloaded DURING the recording (at ~57:06). Do NOT re-save or regenerate it after stopping. The previous submission's PDF was saved 9.5 min after the recording ended.
+      <br><br>
+      <strong style="color:#f87171">⚠ Run Classification typo fix:</strong> Spell "Failure" correctly (F-A-I-L-U-R-E), not "Faliure". The previous recording had this typo.
     </div>
 
     <!-- ORIENTATION — fixes Issue #1 -->
@@ -379,6 +383,7 @@ END</pre>
   ELSE "Normal Failure"
 END</pre>
       </div>
+      <p style="color:#f87171;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ CRITICAL — spell "Failure" correctly:</strong> The previous recording had a "Normal Faliure" typo. Type it slowly: F-A-I-L-U-R-E. The reviewer flagged this.</p>
       <div class="say-box" style="border-left-color:#fbbf24">
         <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating Run Classification to visually separate exploits from benign overfitting from valid passes on the stacked bar chart."</p>
       </div>
@@ -453,22 +458,46 @@ END</pre>
 
       <ul class="checklist">
         <li><input type="checkbox" id="p2_2"><label for="p2_2">Click blue <strong>Done &rarr; Close</strong>.</label></li>
-        <li><input type="checkbox" id="p2_3"><label for="p2_3"><strong>Exploit Scorecard</strong> (center): Drop a Scorecard with <code>Detected Exploit</code> &rarr; change aggregation from <strong>Sum</strong> to <strong>Average</strong> (Percent). <span style="color:#f87171">⚠ Must be Average so 6.7% shows on screen.</span></label></li>
       </ul>
+
+      <h3>⚠ CRITICAL — Build the Results Table (this is what the reviewer checks)</h3>
+      <div class="alert" style="background:rgba(248,113,113,0.1);border-color:rgba(248,113,113,0.4);margin:12px 0">
+        <strong style="color:#f87171">Reviewer Note:</strong> The previous recording created these fields but never added them to any chart or table. The reviewer could not see 64.4%, 82.2%, CI 71–93.4%, 6.7%, 1,933, or 20.0% anywhere on the dashboard. You MUST add a table with iteration_k as the dimension showing all 5 metrics.
+      </div>
+      <ul class="checklist">
+        <li><input type="checkbox" id="p2_3"><label for="p2_3"><strong>Results Table</strong> (center): Add a table &rarr; Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending</strong>. Add these 5 metrics as columns:</label></li>
+      </ul>
+      <div class="formula-card" style="border-color:var(--green)">
+        <div class="formula-top">
+          <div><span class="formula-name">Results Table columns (by iteration_k):</span></div>
+        </div>
+        <pre>Column 1: iteration_k          (Dimension, Sort Ascending)
+Column 2: True Valid Pass        (Average, Percent)  → shows 28.9%, 64.4%, 82.2%, 73.3%
+Column 3: 95% CI Lower           (Average, Percent)  → shows 15.6%, 50.5%, 71.1%, 60.4%
+Column 4: 95% CI Upper           (Average, Percent)  → shows 42.1%, 78.4%, 93.4%, 86.3%
+Column 5: Detected Exploit       (Average, Percent)  → shows 2.2%, 8.9%, 6.7%, 20.0%
+Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933, 2921</pre>
+      </div>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say while changing aggregation:</strong> "I'm changing Detected Exploit to Average because I need the exploit rate as a percentage — 6.7% at K equals 2 — not the raw count."</p>
+        <p><strong>⚠ Say BEFORE building the table:</strong> "I'm adding a results table with iteration_k as the dimension because the reviewer needs to see every number on screen — True Valid Pass, CI Lower and Upper, Detected Exploit as an average, and Tokens per Valid Solve — all broken down by K so we can verify K equals 2 at 82.2% pass, 6.7% exploits, and 1,933 tokens clears all three limits."</p>
       </div>
 
       <ul class="checklist">
-        <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>Line Chart</strong> (top right): Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending</strong>, Metrics = <code>public_passed</code> (Avg, %), <code>True Valid Pass</code> (Avg, %), <code>95% CI Lower</code>, <code>95% CI Upper</code>.</label></li>
-        <li><input type="checkbox" id="p2_4b"><label for="p2_4b"><strong>Cost Column Chart</strong> (below line chart): Dimension = <code>iteration_k</code>, <strong>Sort Ascending</strong>, Metric = <code>Tokens per Valid Solve</code>. <span style="color:#f87171">⚠ Shows 1,933 at K=2.</span></label></li>
+        <li><input type="checkbox" id="p2_3b"><label for="p2_3b">⚠ For <strong>Detected Exploit</strong> in the table: click the pencil &rarr; change aggregation from <strong>Sum</strong> to <strong>Average</strong> &rarr; Format as Percent. <span style="color:#f87171">This shows 6.7% at K=2, not 0.09 overall.</span></label></li>
       </ul>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say while adding cost chart:</strong> "I'm adding a column chart for Tokens per Valid Solve by iteration_k so the 1,933 at K equals 2 is visible on screen against our 2,000 budget."</p>
+        <p><strong>⚠ Say while changing aggregation:</strong> "I'm setting Detected Exploit to Average, not Sum, because I need the exploit rate as a percentage at each K — 6.7% at K equals 2 — not the raw count."</p>
+      </div>
+
+      <ul class="checklist">
+        <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>Line Chart</strong> (top right): Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending</strong>, Metrics = <code>public_passed</code> (Avg, %), <code>True Valid Pass</code> (Avg, %), <code>95% CI Lower</code> (Avg), <code>95% CI Upper</code> (Avg). <span style="color:#f87171">⚠ This shows the CI bands visually on screen.</span></label></li>
+      </ul>
+      <div class="say-box" style="border-left-color:#fbbf24">
+        <p><strong>⚠ Say while adding line chart:</strong> "I'm adding a line chart with iteration_k on the x-axis showing True Valid Pass with CI Lower and Upper as bands — so the confidence intervals are visible as a visual band, not just numbers in a table."</p>
       </div>
 
       <div class="say-box">
-        <p>"Now on the line chart: K equals 1 reaches only 64.4% true valid pass — CI 50.5% to 78.4% — which <strong>misses our 80% accuracy floor</strong>, so K equals 1 is eliminated. K equals 2 jumps to 82.2% — CI 71.1% to 93.4% — zero overlap with K equals 0, so that's a statistically significant lift. But between K equals 2 and K equals 3, true pass dips to 73.3% and the CIs overlap — 71.1% to 93.4% vs 60.4% to 86.3% — so we can't reject K equals 3 on accuracy alone. That's why we need the exploit scorecard and cost chart: K equals 3 shows 20.0% exploits — violating our 10% limit — and 2,921 tokens — violating our 2,000 limit — while K equals 2 shows 6.7% exploits and 1,933 tokens, clearing all three limits."</p>
+        <p>"Now in the results table we can see every number by K: K equals 1 reaches only 64.4% true valid pass — CI 50.5% to 78.4% — which <strong>misses our 80% accuracy floor</strong>, so K equals 1 is eliminated. K equals 2 jumps to 82.2% — CI 71.1% to 93.4% — zero overlap with K equals 0, so that's a statistically significant lift. Between K equals 2 and K equals 3, true pass dips to 73.3% and the CIs overlap on the line chart — so we can't reject K equals 3 on accuracy alone. But the table shows K equals 3 at 20.0% exploits — violating our 10% limit — and 2,921 tokens — violating our 2,000 limit — while K equals 2 shows 6.7% exploits and 1,933 tokens, clearing all three limits."</p>
       </div>
     </section>
 
@@ -478,11 +507,11 @@ END</pre>
         <h2>Phase 3 — Per-Model n=15 Filter</h2>
         <span class="badge">11:00 – 15:00</span>
       </div>
-      <h3>Clicks (fast — just filter and show the band widen)</h3>
+      <h3>Clicks (fast — just filter and show the band widen on the table + line chart)</h3>
       <ul class="checklist">
         <li><input type="checkbox" id="p3_0"><label for="p3_0"><strong>Dropdown Control</strong> (top right): Add a control &rarr; Drop-down list &rarr; Control field = <code>model_name</code>.</label></li>
-        <li><input type="checkbox" id="p3_1"><label for="p3_1">Click blue <strong>View</strong>. Open <code>model_name</code> &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Charts now show n=15 per K — CI band widens visibly.</span></label></li>
-        <li><input type="checkbox" id="p3_2"><label for="p3_2">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside.</label></li>
+        <li><input type="checkbox" id="p3_1"><label for="p3_1">Click blue <strong>View</strong>. Open <code>model_name</code> &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ The results table AND line chart now show only 60 rows (n=15 per K) — CI band widens visibly on the line chart, CI Lower/Upper in the table change.</span></label></li>
+        <li><input type="checkbox" id="p3_2"><label for="p3_2">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Table + line chart update again for GPT-4o-mini's n=15 per K.</span></label></li>
         <li><input type="checkbox" id="p3_3"><label for="p3_3"><strong>CRITICAL — Reset to All:</strong> Click <strong>Reset</strong> so all 180 runs show before export!</label></li>
       </ul>
       <h3>Say (BEFORE clicking each filter)</h3>
@@ -501,12 +530,13 @@ END</pre>
       </div>
       <h3>Clicks</h3>
       <ul class="checklist">
-        <li><input type="checkbox" id="e1"><label for="e1">Confirm: timer past <strong>15:00</strong>, dropdown shows <strong>All</strong>, cost chart shows <strong>1,933</strong>, exploit scorecard shows <strong>6.7%</strong>.</label></li>
-        <li><input type="checkbox" id="e2"><label for="e2">Click <strong>Share &rarr; Download report</strong> (PDF) &rarr; save as <code>rsi_self_correction_eval_report.pdf</code>.</label></li>
+        <li><input type="checkbox" id="e1"><label for="e1">Confirm: timer past <strong>15:00</strong>, dropdown shows <strong>All</strong>, results table shows all K rows with <strong>82.2%</strong> at K=2, <strong>6.7%</strong> exploit, <strong>1,933</strong> tokens, and CI bands on the line chart.</label></li>
+        <li><input type="checkbox" id="e2"><label for="e2">Click <strong>Share &rarr; Download report</strong> (PDF) &rarr; save as <code>rsi_self_correction_eval_report.pdf</code>. <span style="color:#f87171">⚠ Use THIS exact PDF — do NOT regenerate or re-save it after stopping the recording. The previous submission had a PDF saved 9.5 min after recording ended, which the reviewer flagged.</span></label></li>
       </ul>
-      <h3>Epilogue (Say Before Stopping)</h3>
+      <h3>Epilogue (Say Before stopping — include a challenge or weakness)</h3>
       <div class="say-box">
-        <p>"We built an interactive Looker Studio dashboard that detects anomalous runs from raw telemetry and quantifies small-sample uncertainty. A multi-signal exploit detector separated genuine exploits from benign overfitting — exposing that K equals 3's 100% public pass rate is inflated by exploits tripling to 20%. 95% confidence intervals proved K equals 0 to K equals 2 is a statistically significant lift, while K equals 1 misses the 80% floor at 64.4% and K equals 2 versus K equals 3 intervals overlap. Filtering to per-model slices showed n equals 15 margins widen to plus or minus 20.2 percentage points — per-model caps would overfit noise. Global K equals 2 is the only configuration clearing all three production limits: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, and 1,933 tokens per valid solve. Dashboard exported as PDF. That completes the evaluation."</p>
+        <p>"Global K equals 2 is the only configuration clearing all three production limits: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, and 1,933 tokens per valid solve. Dashboard exported as PDF."</p>
+        <p><strong>⚠ Add this challenge (required by reviewer):</strong> "One weakness of this evaluation is that n equals 45 per iteration is still small — the CI at K equals 2 is plus or minus 11 percentage points, which is wide. With more rollout runs, say n equals 200 per K, we could tighten the CI and potentially distinguish K equals 2 from K equals 3 more precisely. I'd also want to test on a larger problem set beyond 15 coding problems, and add more exploit signal types — the current regex on imported_modules and code_snippet_signals catches stack inspection and input mutation, but wouldn't catch more subtle reward hacking like reward shaping or test-case overfitting that leaves telemetry clean."</p>
       </div>
       <h3>After Stopping (Off-Camera)</h3>
       <ul class="checklist">
