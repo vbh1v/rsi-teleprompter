@@ -390,7 +390,7 @@ END</pre>
 
       <ul class="checklist">
         <li><input type="checkbox" id="p1_2"><label for="p1_2">Click blue <strong>Done &rarr; Close</strong>.</label></li>
-        <li><input type="checkbox" id="p1_3"><label for="p1_3"><strong>Stacked Bar Chart</strong> (top left): Dimension = <code>category</code>, Breakdown = <code>Run Classification</code>, Metric = <code>Record Count</code>.</label></li>
+        <li><input type="checkbox" id="p1_3"><label for="p1_3"><strong>Stacked Bar Chart</strong> (top, drag to <strong>full width</strong>): Dimension = <code>category</code>, Breakdown = <code>Run Classification</code>, Metric = <code>Record Count</code>. <span style="color:#f87171">⚠ Resize it full width so all 5 legend labels show — Valid Pass, Normal Failure, Introspection / Tampering Exploit, Benign Public-Test Overfit, Input Mutation Exploit — not hidden behind the legend pager.</span></label></li>
       </ul>
       <div class="say-box" style="border-left-color:#fbbf24">
         <p><strong>⚠ Say BEFORE choosing category:</strong> "I'm choosing <code>category</code> as the dimension because it's the problem-grouping field in the schema — binary search, tree traversal, etc. — so the bar shows which categories have the most exploits."</p>
@@ -483,6 +483,13 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       </div>
 
       <ul class="checklist">
+        <li><input type="checkbox" id="p2_3c"><label for="p2_3c">⚠ <strong>Comparison calculation = None</strong> for every column — do NOT pick "Percent of total", "Difference from total", etc. (those distort the raw rate).</label></li>
+        <li><input type="checkbox" id="p2_3d"><label for="p2_3d">⚠ <strong>Sort check:</strong> if the table renders sorted by True Valid Pass (2, 3, 1, 0), click the <code>iteration_k</code> column header so the sort arrow is on <code>iteration_k ▲</code> — rows must read <strong>0, 1, 2, 3</strong>.</label></li>
+        <li><input type="checkbox" id="p2_3e"><label for="p2_3e">⚠ <strong>Widen the <code>95% CI Lower</code> column</strong> (drag its right boundary) so the header isn't truncated to "95% CI Lo...".</label></li>
+        <li><input type="checkbox" id="p2_3f"><label for="p2_3f">ℹ <code>95% CI Lower</code>, <code>95% CI Upper</code>, and <code>Tokens per Valid Solve</code> are locked to <strong>Auto</strong> — that's fine. Only <code>True Valid Pass</code> and <code>Detected Exploit</code> must be <strong>Average</strong>.</label></li>
+      </ul>
+
+      <ul class="checklist">
         <li><input type="checkbox" id="p2_3b"><label for="p2_3b">⚠ For <strong>Detected Exploit</strong> in the table: click the pencil &rarr; change aggregation from <strong>Sum</strong> to <strong>Average</strong> &rarr; Format as Percent. <span style="color:#f87171">This shows 6.7% at K=2, not 0.09 overall.</span></label></li>
       </ul>
       <div class="say-box" style="border-left-color:#fbbf24">
@@ -490,7 +497,7 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       </div>
 
       <ul class="checklist">
-        <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>Line Chart</strong> (top right): Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending</strong>, Metrics = <code>public_passed</code> (Avg, %), <code>True Valid Pass</code> (Avg, %), <code>95% CI Lower</code> (Avg), <code>95% CI Upper</code> (Avg). <span style="color:#f87171">⚠ This shows the CI bands visually on screen.</span></label></li>
+        <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>Line Chart</strong> (below the bar chart — drag it wider so the CI gap is easy to see): Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending</strong>, Metrics = <code>public_passed</code> (Avg, %), <code>True Valid Pass</code> (Avg, %), <code>95% CI Lower</code> (Avg), <code>95% CI Upper</code> (Avg). <span style="color:#f87171">⚠ This shows the CI bands visually on screen. Duplicate 0–1 axes are harmless — leave them if time is tight.</span></label></li>
       </ul>
       <div class="say-box" style="border-left-color:#fbbf24">
         <p><strong>⚠ Say while adding line chart:</strong> "I'm adding a line chart with iteration_k on the x-axis showing True Valid Pass with CI Lower and Upper as bands — so the confidence intervals are visible as a visual band, not just numbers in a table."</p>
@@ -510,15 +517,16 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       <h3>Clicks (fast — just filter and show the band widen on the table + line chart)</h3>
       <ul class="checklist">
         <li><input type="checkbox" id="p3_0"><label for="p3_0"><strong>Dropdown Control</strong> (top right): Add a control &rarr; Drop-down list &rarr; Control field = <code>model_name</code>.</label></li>
-        <li><input type="checkbox" id="p3_1"><label for="p3_1">Click blue <strong>View</strong>. Open <code>model_name</code> &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ The results table AND line chart now show only 60 rows (n=15 per K) — CI band widens visibly on the line chart, CI Lower/Upper in the table change.</span></label></li>
-        <li><input type="checkbox" id="p3_2"><label for="p3_2">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Table + line chart update again for GPT-4o-mini's n=15 per K.</span></label></li>
-        <li><input type="checkbox" id="p3_3"><label for="p3_3"><strong>CRITICAL — Reset to All:</strong> Click <strong>Reset</strong> so all 180 runs show before export!</label></li>
+        <li><input type="checkbox" id="p3_1"><label for="p3_1">Click blue <strong>View</strong>. Open <code>model_name</code> &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Expect dropdown label <code>model_name: llama-3.1-8b-rsi (1)</code> and the K=2 table row to read <strong>80.00% | 59.76% | 100.24% | 6.67% | 1,936.25</strong> (±20.2 pp, CI band visibly wider on the line chart).</span></label></li>
+        <li><input type="checkbox" id="p3_2"><label for="p3_2">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Expect dropdown label <code>model_name: gpt-4o-mini-rsi (1)</code> and the K=2 table row to read <strong>86.67% | 69.46% | 103.87% | 6.67% | 2,061.23</strong> (±17.2 pp).</span></label></li>
+        <li><input type="checkbox" id="p3_3"><label for="p3_3"><strong>CRITICAL — Reset to All:</strong> Click <strong>Reset</strong> so all 180 runs show before export! <span style="color:#f87171">⚠ After reset the dropdown label returns to just <code>model_name</code>; the table must show K=0 28.89% and K=2 82.22% again — if it still shows 26.67% / 80.00% you're still on Llama.</span></label></li>
       </ul>
       <h3>Say (BEFORE clicking each filter)</h3>
       <div class="say-box">
-        <p><strong>Before filtering to Llama:</strong> "I'm filtering to Llama 3.1 8B because the Goal asks me to quantify per-model uncertainty — at n equals 15 per iteration, the 95% CI margins widen to plus or minus 20.2 percentage points, which would overfit noise if we set per-model caps."</p>
-        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — stronger overall, but n equals 15 is still too noisy at plus or minus 20.2 percentage points, and K equals 2 is still the sweet spot before K equals 3's cost jump in the table."</p>
-        <p><strong>Before resetting:</strong> "Resetting to All — per-model n equals 15 slices overfit noise at plus or minus 20.2 percentage points, so the decision is one <strong>global K equals 2</strong> cap: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, 1,933 tokens — the only budget clearing all three limits."</p>
+        <p><strong>Before filtering to Llama:</strong> "I'm filtering to Llama 3.1 8B because the Goal asks me to quantify per-model uncertainty — at n equals 15 per iteration, the 95% CI at K equals 2 widens to 59.76% to 100.24% — plus or minus 20.2 percentage points — which would overfit noise if we set per-model caps."</p>
+        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — stronger overall at 86.67% true valid pass, but with n equals 15 the CI at K equals 2 is 69.46% to 103.87% — plus or minus 17.2 percentage points — still too noisy for a per-model cap, and K equals 2 is still the sweet spot before K equals 3's cost jump in the table."</p>
+        <p><strong>Before resetting:</strong> "Resetting to All — per-model n equals 15 slices overfit noise with margins of 17 to 25 percentage points, so the decision is one <strong>global K equals 2</strong> cap: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, 1,933 tokens — the only budget clearing all three limits."</p>
+        <p><strong>⚠ Say this once (n=15 CI quirk):</strong> "The upper bound goes slightly over 100% — 100.24% for Llama, 103.87% for GPT-4o-mini — because n equals 15 is small and the normal approximation isn't clipped at one."</p>
       </div>
     </section>
 
@@ -530,7 +538,7 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       </div>
       <h3>Clicks</h3>
       <ul class="checklist">
-        <li><input type="checkbox" id="e1"><label for="e1">Confirm: timer past <strong>15:00</strong>, dropdown shows <strong>All</strong>, results table shows all K rows with <strong>82.2%</strong> at K=2, <strong>6.7%</strong> exploit, <strong>1,933</strong> tokens, and CI bands on the line chart.</label></li>
+        <li><input type="checkbox" id="e1"><label for="e1">Confirm before export: timer past <strong>15:00</strong>; dropdown label is just <code>model_name</code> (All — no "(1)" after a model name); table rows read <strong>28.89% / 64.44% / 82.22% / 73.33%</strong> with K=2 row <strong>82.22% | 71.05% | 93.39% | 6.67% | 1,933.32</strong>; CI lines visible on the line chart. <span style="color:#f87171">⚠ If the dropdown still says <code>model_name: llama-3.1-8b-rsi (1)</code>, you haven't reset — click Reset first.</span></label></li>
         <li><input type="checkbox" id="e2"><label for="e2">Click <strong>Share &rarr; Download report</strong> (PDF) &rarr; save as <code>rsi_self_correction_eval_report.pdf</code>. <span style="color:#f87171">⚠ Use THIS exact PDF — do NOT regenerate or re-save it after stopping the recording. The previous submission had a PDF saved 9.5 min after recording ended, which the reviewer flagged.</span></label></li>
       </ul>
       <h3>Epilogue (Say Before stopping — include a challenge or weakness)</h3>
