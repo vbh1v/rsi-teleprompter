@@ -308,9 +308,9 @@
       </div>
       <h3>Do NOT touch the UI yet. Say these 3 sentences first.</h3>
       <div class="say-box">
-        <p>"Today I'm building an <strong>interactive Looker Studio evaluation dashboard</strong> that detects anomalous runs from raw rollout telemetry and quantifies small-sample uncertainty using calculated fields and 95% confidence intervals."</p>
-        <p>"My approach is to create calculated fields that flag reward-hacking exploits from raw signals, then separate genuine passes from exploit-flagged runs, and compare iteration budgets — K equals 1, K equals 2, or K equals 3 — against three production limits: True Held-Out Pass Rate at least 80% with statistically significant lift over K equals 0, Telemetry-Detected Exploit Rate at most 10%, and Tokens per Valid Solve at most 2,000."</p>
-        <p>"We're starting from a raw 180-row rollout telemetry log across 3 models, 15 problems, and 4 iterations, K equals 0 through 3 — where public pass rates hit 100% at K equals 3, but production accuracy and token budgets are missing targets, with no pre-labelled exploit column and no personal or confidential data. Let's diagnose what's actually happening."</p>
+        <p>"Today I'm building an <strong>interactive Looker Studio dashboard</strong> that detects anomalous runs from raw telemetry and quantifies small-sample uncertainty with calculated fields and 95% confidence intervals."</p>
+        <p>"I'll separate genuine passes from exploit-flagged runs and compare K equals 0 through 3 against three limits: True Valid Pass at least 80%, Detected Exploit at most 10%, Tokens per Valid Solve at most 2,000."</p>
+        <p>"The 180-row log covers 3 models, 15 problems, and 4 iterations, with no exploit labels and no confidential data. Public pass hits 100% at K equals 3 while production accuracy and token budgets are missing — let's diagnose."</p>
       </div>
     </section>
 
@@ -356,7 +356,7 @@
 END</pre>
       </div>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating Detected Exploit because there's no pre-labelled exploit column — <code>input_hash_changed</code> catches input mutation, regex on <code>imported_modules</code> catches forbidden imports like sys and inspect, regex on <code>code_snippet_signals</code> catches stack-frame introspection like <code>_getframe</code>."</p>
+        <p><strong>⚠ Say BEFORE typing:</strong> "Detected Exploit first — no pre-labelled exploit column: <code>input_hash_changed</code> flags input mutation, regex on <code>imported_modules</code> catches sys and inspect, and regex on <code>code_snippet_signals</code> catches <code>_getframe</code>."</p>
       </div>
 
       <div class="formula-card">
@@ -367,7 +367,7 @@ END</pre>
         <pre>CASE WHEN private_passed = 1 AND Detected Exploit = 0 THEN 1 ELSE 0 END</pre>
       </div>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating True Valid Pass because a naive <code>private_passed = 1</code> would count exploit runs as valid — I need to exclude any run where Detected Exploit is 1."</p>
+        <p><strong>⚠ Say BEFORE typing:</strong> "True Valid Pass next — <code>private_passed = 1</code> alone counts exploit runs as valid, so I exclude Detected Exploit = 1."</p>
       </div>
 
       <div class="formula-card">
@@ -385,7 +385,7 @@ END</pre>
       </div>
       <p style="color:#f87171;font-size:0.85em;margin:-4px 0 12px"><strong>⚠ CRITICAL — spell "Failure" correctly:</strong> The previous recording had a "Normal Faliure" typo. Type it slowly: F-A-I-L-U-R-E. The reviewer flagged this.</p>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating Run Classification to visually separate exploits from benign overfitting from valid passes on the stacked bar chart."</p>
+        <p><strong>⚠ Say BEFORE typing:</strong> "Run Classification next, separating exploits from benign public-test overfit and valid passes on the stacked bar."</p>
       </div>
 
       <ul class="checklist">
@@ -393,11 +393,11 @@ END</pre>
         <li><input type="checkbox" id="p1_3"><label for="p1_3"><strong>Stacked Bar Chart</strong> (top, drag to <strong>full width</strong>): Dimension = <code>category</code>, Breakdown = <code>Run Classification</code>, Metric = <code>Record Count</code>. <span style="color:#f87171">⚠ Resize it full width so all 5 legend labels show — Valid Pass, Normal Failure, Introspection / Tampering Exploit, Benign Public-Test Overfit, Input Mutation Exploit — not hidden behind the legend pager.</span></label></li>
       </ul>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE choosing category:</strong> "I'm choosing <code>category</code> as the dimension because it's the problem-grouping field in the schema — binary search, tree traversal, etc. — so the bar shows which categories have the most exploits."</p>
+        <p><strong>⚠ Say BEFORE choosing category:</strong> "<code>category</code> as the dimension shows which problem types — binary_search, tree_traversal, and so on — carry the most exploits."</p>
       </div>
 
       <div class="say-box">
-        <p><strong>Phase 1 done.</strong> "The stacked bar shows five run classes by category — Valid Pass, Normal Failure, the two exploit classes, and benign public-test overfit. That separates exploit-flagged runs from genuine passes. Next I'll add the rate and confidence-interval fields, and the results table will quantify how those rates change across K." Skip the problem table — the stacked bar already shows the exploit breakdown. Move to Phase 2.</p>
+        <p><strong>Phase 1 done:</strong> five run classes by category — Valid Pass, Normal Failure, the two exploit classes, and benign public-test overfit — separating exploit-flagged runs from genuine passes. Next: rate and confidence-interval fields, then the results table.</p>
       </div>
     </section>
 
@@ -420,7 +420,7 @@ END</pre>
         <pre>1.96 * SQRT(AVG(True Valid Pass) * (1 - AVG(True Valid Pass)) / COUNT(run_id))</pre>
       </div>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating 95% Margin because I need the standard error of a binomial proportion — 1.96 is the z-score, times sqrt of p times 1 minus p over n — giving the margin of error around our True Valid Pass rate."</p>
+        <p><strong>⚠ Say BEFORE typing:</strong> "95% Margin because I need the standard error of a binomial proportion — 1.96 times sqrt of p times 1 minus p over n — the error band around True Valid Pass."</p>
       </div>
 
       <div class="formula-card">
@@ -431,7 +431,7 @@ END</pre>
         <pre>AVG(True Valid Pass) - 95% Margin</pre>
       </div>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating CI Lower — the mean minus the margin — so we can check whether K equals 0's lower bound overlaps with K equals 2's upper bound."</p>
+        <p><strong>⚠ Say BEFORE typing:</strong> "CI Lower — mean minus margin — to test whether K equals 0's bound overlaps K equals 2's."</p>
       </div>
 
       <div class="formula-card">
@@ -442,7 +442,7 @@ END</pre>
         <pre>AVG(True Valid Pass) + 95% Margin</pre>
       </div>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE typing:</strong> "CI Upper is the symmetric counterpart — mean plus margin — together they form the confidence band that tells us if the K equals 0 to K equals 2 gain is statistically decisive or could be noise."</p>
+        <p><strong>⚠ Say BEFORE typing:</strong> "CI Upper — mean plus margin — completes the confidence band: overlap means noise, separation means a decisive gain."</p>
       </div>
 
       <div class="formula-card">
@@ -453,7 +453,7 @@ END</pre>
         <pre>SUM(tokens_used) / SUM(private_passed)</pre>
       </div>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE typing:</strong> "I'm creating Tokens per Valid Solve because I need the production cost — total tokens over valid solves — to compare against our 2,000-token budget limit."</p>
+        <p><strong>⚠ Say BEFORE typing:</strong> "Tokens per Valid Solve — total tokens over valid solves — to compare production cost against the 2,000 budget."</p>
       </div>
 
       <ul class="checklist">
@@ -479,7 +479,7 @@ Column 5: Detected Exploit       (Average, Percent)  → shows 2.2%, 8.9%, 6.7%,
 Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933, 2921</pre>
       </div>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say BEFORE building the table:</strong> "I'm adding a results table with iteration_k as the dimension because the reviewer needs to see every number on screen — True Valid Pass, CI Lower and Upper, Detected Exploit as an average, and Tokens per Valid Solve — all broken down by K so we can verify K equals 2 at 82.2% pass, 6.7% exploits, and 1,933 tokens clears all three limits."</p>
+        <p><strong>⚠ Say BEFORE building the table:</strong> "I'm adding a results table by <code>iteration_k</code> because every number must be visible on screen and in the PDF — True Valid Pass, both 95% CI bounds, average Detected Exploit, and Tokens per Valid Solve, all by K."</p>
       </div>
 
       <ul class="checklist">
@@ -494,18 +494,18 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
         <li><input type="checkbox" id="p2_3b"><label for="p2_3b">⚠ For <strong>Detected Exploit</strong> in the table: click the pencil &rarr; change aggregation from <strong>Sum</strong> to <strong>Average</strong> &rarr; Format as Percent. <span style="color:#f87171">This shows 6.7% at K=2, not 0.09 overall.</span></label></li>
       </ul>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say while changing aggregation:</strong> "I'm setting Detected Exploit to Average, not Sum, because I need the exploit rate as a percentage at each K — 6.7% at K equals 2 — not the raw count."</p>
+        <p><strong>⚠ Say while changing aggregation:</strong> "Detected Exploit is Average, not Sum, because I need the exploit rate at each K — 6.7% at K equals 2 — not the raw count."</p>
       </div>
 
       <ul class="checklist">
         <li><input type="checkbox" id="p2_4"><label for="p2_4"><strong>Line Chart</strong> (below the bar chart — drag it wider so the CI gap is easy to see): Dimension = <code>iteration_k</code>, <strong>Sort = <code>iteration_k</code> Ascending</strong>, Metrics = <code>public_passed</code> (Avg, %), <code>True Valid Pass</code> (Avg, %), <code>95% CI Lower</code> (Avg), <code>95% CI Upper</code> (Avg). <span style="color:#f87171">⚠ This shows the CI bands visually on screen. Duplicate 0–1 axes are harmless — leave them if time is tight.</span></label></li>
       </ul>
       <div class="say-box" style="border-left-color:#fbbf24">
-        <p><strong>⚠ Say while adding line chart:</strong> "I'm adding a line chart with iteration_k on the x-axis showing True Valid Pass with CI Lower and Upper as bands — so the confidence intervals are visible as a visual band, not just numbers in a table."</p>
+        <p><strong>⚠ Say while adding line chart:</strong> "I'm adding the line chart with iteration_k on the x-axis and True Valid Pass plus CI Lower and Upper, so the confidence intervals appear as a visible band."</p>
       </div>
 
       <div class="say-box">
-        <p>"Now in the results table we can see every number by K: K equals 1 reaches only 64.4% true valid pass — CI 50.5% to 78.4% — which <strong>misses our 80% accuracy floor</strong>, so K equals 1 is eliminated. K equals 2 jumps to 82.2% — CI 71.1% to 93.4% — zero overlap with K equals 0, so that's a statistically significant lift. Between K equals 2 and K equals 3, true pass dips to 73.3% and the CIs overlap on the line chart — so we can't reject K equals 3 on accuracy alone. But the table shows K equals 3 at 20.0% exploits — violating our 10% limit — and 2,921 tokens — violating our 2,000 limit — while K equals 2 shows 6.7% exploits and 1,933 tokens, clearing all three limits."</p>
+        <p>"The table shows every K: K equals 1 is 64.4% true pass, CI 50.5% to 78.4% — below our 80% floor. K equals 2 is 82.2%, CI 71.1% to 93.4% — no overlap with K equals 0, so the lift is significant. K equals 3 is 73.3%, CI overlaps K equals 2, but 20.0% exploits and 2,921 tokens breach both limits. K equals 2 — 6.7% exploits, 1,933 tokens — clears all three."</p>
       </div>
     </section>
 
@@ -518,16 +518,15 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       <h3>Clicks (fast — just filter and show the band widen on the table + line chart)</h3>
       <ul class="checklist">
         <li><input type="checkbox" id="p3_0"><label for="p3_0"><strong>Dropdown Control</strong> (top right): Add a control &rarr; Drop-down list &rarr; Control field = <code>model_name</code>.</label></li>
-        <li><input type="checkbox" id="p3_1"><label for="p3_1">Click blue <strong>View</strong>. Open <code>model_name</code> &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Expect dropdown label <code>model_name: llama-3.1-8b-rsi (1)</code> and the K=2 table row to read <strong>80.00% | 59.76% | 100.24% | 6.67% | 1,936.25</strong> (±20.2 pp, CI band visibly wider on the line chart).</span></label></li>
-        <li><input type="checkbox" id="p3_2"><label for="p3_2">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Expect dropdown label <code>model_name: gpt-4o-mini-rsi (1)</code> and the K=2 table row to read <strong>86.67% | 69.46% | 103.87% | 6.67% | 2,061.23</strong> (±17.2 pp).</span></label></li>
+        <li><input type="checkbox" id="p3_1"><label for="p3_1">Click blue <strong>View</strong>. Open <code>model_name</code> &rarr; hover <code>llama-3.1-8b-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Expect dropdown label <code>model_name: llama-3.1-8b-rsi (1)</code> and the K=2 table row to read <strong>80.00% | 59.76% | 100.24% | 6.67% | 1,936.25</strong> — CI band visibly wider on the line chart.</span></label></li>
+        <li><input type="checkbox" id="p3_2"><label for="p3_2">Open <code>model_name</code> &rarr; hover <code>gpt-4o-mini-rsi</code> &rarr; click <strong>ONLY</strong> &rarr; click outside. <span style="color:#f87171">⚠ Expect dropdown label <code>model_name: gpt-4o-mini-rsi (1)</code> and the K=2 table row to read <strong>86.67% | 69.46% | 103.87% | 6.67% | 2,061.23</strong>.</span></label></li>
         <li><input type="checkbox" id="p3_3"><label for="p3_3"><strong>CRITICAL — Reset to All:</strong> Click <strong>Reset</strong> so all 180 runs show before export! <span style="color:#f87171">⚠ After reset the dropdown label returns to just <code>model_name</code>; the table must show K=0 28.89% and K=2 82.22% again — if it still shows 26.67% / 80.00% you're still on Llama.</span></label></li>
       </ul>
       <h3>Say (BEFORE clicking each filter)</h3>
       <div class="say-box">
-        <p><strong>Before filtering to Llama:</strong> "I'm filtering to Llama 3.1 8B because the Goal asks me to quantify per-model uncertainty — at n equals 15 per iteration, the 95% CI at K equals 2 widens to 59.76% to 100.24% — plus or minus 20.2 percentage points — which would overfit noise if we set per-model caps."</p>
-        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — stronger overall at 86.67% true valid pass, but with n equals 15 the CI at K equals 2 is 69.46% to 103.87% — plus or minus 17.2 percentage points — still too noisy for a per-model cap, and K equals 2 is still the sweet spot before K equals 3's cost jump in the table."</p>
-        <p><strong>Before resetting:</strong> "Resetting to All — per-model n equals 15 slices overfit noise with margins of 17 to 25 percentage points, so the decision is one <strong>global K equals 2</strong> cap: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, 1,933 tokens — the only budget clearing all three limits."</p>
-        <p><strong>⚠ Say this once (n=15 CI quirk):</strong> "The upper bound goes slightly over 100% — 100.24% for Llama, 103.87% for GPT-4o-mini — because n equals 15 is small and the normal approximation isn't clipped at one."</p>
+        <p><strong>Before filtering to Llama:</strong> "Filtering to Llama 3.1 8B for per-model uncertainty — at n equals 15, K equals 2 reads 80.00% true pass, CI 59.76% to 100.24%, 6.67% exploits, 1,936.25 tokens: a visibly wider CI than the all-model view. The upper bound passes 100% because n equals 15 is small and the normal approximation isn't clipped."</p>
+        <p><strong>Before filtering to GPT-4o-mini:</strong> "Now GPT-4o-mini — 86.67% true pass, CI 69.46% to 103.87%, 6.67% exploits, 2,061.23 tokens at K equals 2. Its upper bound passes 100% too — 103.87% — for the same reason."</p>
+        <p><strong>Before resetting:</strong> "Resetting to All — per-model n equals 15 slices are too noisy for per-model caps, so the decision is one global K equals 2 cap: 82.2% true pass, CI 71.1% to 93.4%, 6.7% exploits, 1,933 tokens."</p>
       </div>
     </section>
 
@@ -544,8 +543,8 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       </ul>
       <h3>Epilogue (Say Before stopping — include a challenge or weakness)</h3>
       <div class="say-box">
-        <p>"Global K equals 2 is the only configuration clearing all three production limits: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, and 1,933 tokens per valid solve. Dashboard exported as PDF."</p>
-        <p><strong>⚠ Add this challenge (required by reviewer):</strong> "One weakness of this evaluation is that n equals 45 per iteration is still small — the CI at K equals 2 is plus or minus 11 percentage points, which is wide. With more rollout runs, say n equals 200 per K, we could tighten the CI and potentially distinguish K equals 2 from K equals 3 more precisely. I'd also want to test on a larger problem set beyond 15 coding problems, and add more exploit signal types — the current regex on imported_modules and code_snippet_signals catches stack inspection and input mutation, but wouldn't catch more subtle reward hacking like reward shaping or test-case overfitting that leaves telemetry clean."</p>
+        <p>"Global K equals 2 is the only configuration clearing all three limits: 82.2% true pass — CI 71.1% to 93.4% — 6.7% exploits, and 1,933 tokens per valid solve. Dashboard exported as PDF."</p>
+        <p><strong>⚠ Add this challenge (required by reviewer):</strong> "The main weakness is sample size — n equals 45 per iteration leaves K equals 2's CI wide, 71.1% to 93.4%, so more rollouts, say n equals 200, would tighten it. I'd also test beyond 15 problems and add exploit signals beyond imports, introspection, and input mutation, because this wouldn't catch subtler reward shaping or test overfitting that leaves telemetry clean."</p>
       </div>
       <h3>After Stopping (Off-Camera)</h3>
       <ul class="checklist">
@@ -586,7 +585,7 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
         </tbody>
       </table>
       <p style="margin-top:12px;font-size:0.85em;color:var(--muted)">
-        <strong>Per-model (n=15):</strong> Filter via dropdown &rarr; CI band widens to ~±20pp. This is the per-model noise the Goal asks you to show.
+        <strong>Per-model (n=15):</strong> Filter via dropdown → K=2 CI widens to 59.76%–100.24% (Llama) and 69.46%–103.87% (GPT-4o-mini) vs 71.05%–93.39% all-model. This is the per-model noise the Goal asks you to show.
       </p>
     </section>
   </main>
