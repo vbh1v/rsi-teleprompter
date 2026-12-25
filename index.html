@@ -295,7 +295,7 @@
       <br><br>
       <strong style="color:#f87171">⚠ Reviewer growth notes (fix these):</strong> Say the location of each control briefly — one word — then spend your words on <em>why</em>. The previous recording had too much "towards the left and towards the top" cursor narration. Also, the epilogue must include a challenge or weakness — not just repeat the results.
       <br><br>
-      <strong style="color:#f87171">⚠ PDF packaging fix:</strong> Use the PDF downloaded DURING the recording (at ~57:06). Do NOT re-save or regenerate it after stopping. The previous submission's PDF was saved 9.5 min after the recording ended.
+      <strong style="color:#f87171">⚠ PDF packaging fix:</strong> Use the PDF downloaded DURING the recording (right before you stop). Do NOT re-save or regenerate it after stopping. The previous submission's PDF was saved 9.5 min after the recording ended.
       <br><br>
       <strong style="color:#f87171">⚠ Run Classification typo fix:</strong> Spell "Failure" correctly (F-A-I-L-U-R-E), not "Faliure". The previous recording had this typo.
     </div>
@@ -397,7 +397,7 @@ END</pre>
       </div>
 
       <div class="say-box">
-        <p><strong>Phase 1 done.</strong> "This exposes the conflict: K equals 3 hits 100% public pass rate only because telemetry-detected exploits triple from 6.7% to 20.0%, while benign public-test overfitting — like <code>prob_02_search_rotated</code>, where telemetry is clean but private tests still fail — persists separately." Skip the problem table — the stacked bar already shows the exploit breakdown. Move to Phase 2.</p>
+        <p><strong>Phase 1 done.</strong> "The stacked bar shows five run classes by category — Valid Pass, Normal Failure, the two exploit classes, and benign public-test overfit. That separates exploit-flagged runs from genuine passes. Next I'll add the rate and confidence-interval fields, and the results table will quantify how those rates change across K." Skip the problem table — the stacked bar already shows the exploit breakdown. Move to Phase 2.</p>
       </div>
     </section>
 
@@ -487,6 +487,7 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
         <li><input type="checkbox" id="p2_3d"><label for="p2_3d">⚠ <strong>Sort check:</strong> if the table renders sorted by True Valid Pass (2, 3, 1, 0), click the <code>iteration_k</code> column header so the sort arrow is on <code>iteration_k ▲</code> — rows must read <strong>0, 1, 2, 3</strong>.</label></li>
         <li><input type="checkbox" id="p2_3e"><label for="p2_3e">⚠ <strong>Widen the <code>95% CI Lower</code> column</strong> (drag its right boundary) so the header isn't truncated to "95% CI Lo...".</label></li>
         <li><input type="checkbox" id="p2_3f"><label for="p2_3f">ℹ <code>95% CI Lower</code>, <code>95% CI Upper</code>, and <code>Tokens per Valid Solve</code> are locked to <strong>Auto</strong> — that's fine. Only <code>True Valid Pass</code> and <code>Detected Exploit</code> must be <strong>Average</strong>.</label></li>
+        <li><input type="checkbox" id="p2_3g"><label for="p2_3g">⚠ <strong>Number format:</strong> if a column shows <code>0.822</code> instead of <code>82.22%</code>, click the column pencil &rarr; number format &rarr; <strong>Percent</strong> (2 decimals). Applies to True Valid Pass, 95% CI Lower, 95% CI Upper, Detected Exploit; Tokens stays a plain number.</label></li>
       </ul>
 
       <ul class="checklist">
@@ -539,7 +540,7 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       <h3>Clicks</h3>
       <ul class="checklist">
         <li><input type="checkbox" id="e1"><label for="e1">Confirm before export: timer past <strong>15:00</strong>; dropdown label is just <code>model_name</code> (All — no "(1)" after a model name); table rows read <strong>28.89% / 64.44% / 82.22% / 73.33%</strong> with K=2 row <strong>82.22% | 71.05% | 93.39% | 6.67% | 1,933.32</strong>; CI lines visible on the line chart. <span style="color:#f87171">⚠ If the dropdown still says <code>model_name: llama-3.1-8b-rsi (1)</code>, you haven't reset — click Reset first.</span></label></li>
-        <li><input type="checkbox" id="e2"><label for="e2">Click <strong>Share &rarr; Download report</strong> (PDF) &rarr; save as <code>rsi_self_correction_eval_report.pdf</code>. <span style="color:#f87171">⚠ Use THIS exact PDF — do NOT regenerate or re-save it after stopping the recording. The previous submission had a PDF saved 9.5 min after recording ended, which the reviewer flagged.</span></label></li>
+        <li><input type="checkbox" id="e2"><label for="e2">Click <strong>Share &rarr; Download report</strong> (PDF) &rarr; save as <code>rsi_self_correction_eval_report.pdf</code> &rarr; <strong>wait until the download finishes</strong> and the file appears in Downloads. <span style="color:#f87171">⚠ The PDF's saved time must be BEFORE you stop the recording. Do NOT regenerate, re-save, or re-export after stopping. The previous submission had a PDF saved 9.5 min after recording ended, which the reviewer flagged.</span></label></li>
       </ul>
       <h3>Epilogue (Say Before stopping — include a challenge or weakness)</h3>
       <div class="say-box">
@@ -548,7 +549,7 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
       </div>
       <h3>After Stopping (Off-Camera)</h3>
       <ul class="checklist">
-        <li><input type="checkbox" id="e3"><label for="e3">Stop TaskRecorder. Rename <code>rsi_rollout_logs.csv</code> &rarr; <code>input 1.csv</code>, <code>rsi_self_correction_eval_report.pdf</code> &rarr; <code>final output 1.pdf</code>. Zip into <code>Deliverables.zip</code> + <code>Metadata.rtf</code>.</label></li>
+        <li><input type="checkbox" id="e3"><label for="e3">Stop TaskRecorder. Verify the downloaded PDF's Modified time is <strong>before the recording ended</strong> (if not, the take is invalid). Rename <code>rsi_rollout_logs.csv</code> &rarr; <code>input 1.csv</code>, <code>rsi_self_correction_eval_report.pdf</code> &rarr; <code>final output 1.pdf</code>. Zip into <code>Deliverables.zip</code> + <code>Metadata.rtf</code>.</label></li>
       </ul>
     </section>
 
@@ -580,7 +581,7 @@ Column 6: Tokens per Valid Solve (Average)           → shows 1677, 1609, 1933,
             <td>2</td><td>95.6%</td><td>82.2%</td><td>[71.1%, 93.4%]</td><td>6.7%</td><td>1,933 (PASSES ALL 3)</td>
           </tr>
           <tr class="fail-row">
-            <td>3</td><td>100.0%</td><td>73.3%</td><td>[60.4%, 86.3%]</td><td>20.0%</td><td>2,921 (+51% FAIL)</td>
+            <td>3</td><td>100.0%</td><td>73.3%</td><td>[60.4%, 86.3%]</td><td>20.0%</td><td>2,921 (+46% over 2,000 — FAIL)</td>
           </tr>
         </tbody>
       </table>
